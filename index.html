@@ -133,7 +133,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .moment{margin-top:28px}.moment h3{font-size:26px;margin-bottom:8px}
 .pc{flex:none;width:min(68vw,250px);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);position:relative;text-align:left;margin-bottom:14px}
 .pc .art{height:118px;display:grid;place-items:center;background:var(--t)}
-.pc .art svg{width:64px;height:64px;color:var(--ti)}.pc .art{position:relative}.pc .art .eng{position:absolute;inset:0;background:var(--ti);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.pc .art svg.sk{width:100%;height:100%;padding:10px 14px 8px;stroke-width:1.1;vector-effect:non-scaling-stroke}.pc .art svg.sk *{vector-effect:non-scaling-stroke}
+.pc .art svg{width:64px;height:64px;color:var(--ti)}.pc .art,.xc .art{position:relative}.art .eng{position:absolute;inset:0;background:var(--ti);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.pc .art svg.sk{width:100%;height:100%;padding:10px 14px 8px;stroke-width:1.1;vector-effect:non-scaling-stroke}.pc .art svg.sk *{vector-effect:non-scaling-stroke}
 .pc .art .ring{width:80px;height:80px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ti) 40%,transparent);display:grid;place-items:center;background:color-mix(in srgb,var(--card) 55%,transparent)}
 .pc .tx{padding:12px 14px 14px}
 .pc .cat{font-size:12px;font-weight:600;color:var(--ti)}
@@ -312,6 +312,22 @@ body[data-tab=taste] .fab{display:flex}
 .li small{display:block;color:var(--mute);font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;max-width:90vw}
 </style>
+<style>
+#explore{position:fixed;inset:0;z-index:36;background:var(--bg);overflow:auto;padding:0 max(5vw,16px) max(30px,env(safe-area-inset-bottom))}
+#explore[hidden]{display:none}
+#exh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:flex-end;padding:20px 0 6px;max-width:720px;margin:0 auto}
+#exh h2{font-size:40px}#exh button{width:44px;height:44px;font-size:30px;line-height:1}
+#exf{max-width:720px;margin:0 auto;position:sticky;top:84px;z-index:2;background:var(--bg);padding-bottom:10px}
+#exg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:6px auto 0}
+.xc{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);text-align:left;display:flex;flex-direction:column}
+.xc .art{height:92px;display:grid;place-items:center;background:var(--t)}.xc .art svg{width:44px;height:44px;color:var(--ti)}
+.xc .tx{padding:10px 12px 12px;display:grid;gap:2px}.xc .cat{font-size:11px;font-weight:600;color:var(--ti)}
+.xc b{font:500 16px/1.15 "Bodoni Moda",serif}.xc small{font-size:12px;color:var(--mute)}.xc em{font-style:normal;font-size:11px;color:var(--bx);margin-top:2px}
+.explore{width:100%;margin-top:26px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:22px;background:var(--ink);color:var(--bg);text-align:left}
+.explore b{display:block;font:500 24px "Bodoni Moda",serif}.explore small{opacity:.7;font-size:13px}.explore svg{width:48px;height:48px;flex:none}
+.pc.mine{position:relative}.rmv{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;background:var(--card);font-size:22px;line-height:1;box-shadow:var(--sh)}
+</style>
+<div id="explore" hidden role="dialog" aria-modal="true" aria-label="Explore"><div id="exh"></div><div class="filt" id="exf"></div><div id="exg"></div></div>
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 <style>
@@ -600,7 +616,8 @@ const DAYS=[
 ["2026-12-26", "Sat 26", "parma", "", [], [], [], [], ["", "", ""]]
 ];
 /* ---------- state ---------- */
-const S={tasted:{},plan:{},extra:{},moments:{},phrase:{},unlock:{}};
+const S={tasted:{},plan:{},extra:{},moments:{},phrase:{},unlock:{},pick:{}};
+const CATALOG={};const CITYFILE={rome:'rome'};
 let OWNER=false,PEEK=false,FRESH='';
 const isOpen=d=>PEEK||!!S.unlock[d];
 const RDAY={12:'2026-12-12',15:'2026-12-15',hu:'2026-12-18',8:'2026-12-22',9:'2026-12-24'};
@@ -724,15 +741,36 @@ function renderToday(){const d=dayRow(),dt=new Date(d[0]+'T12:00'),P=d[8],ph=Obj
  $('today').innerHTML=wxh+`<div class="phrase ${fr?'fresh':''}"><p class="lbl">Say it today</p><p class="it">${esc(ph.it)}</p><div class="say">${esc(ph.say)}</div><div class="say">${esc(ph.en)}</div>
  <div class="row"><button class="pill" type="button" id="film">${svg("film","",2.6)}Film it</button>${OWNER?'<button class="ghost" type="button" id="edph">Change</button>':''}</div></div>
  ${d[4].length?`<div class="tickets">${d[4].map(f=>`<div class="ticket">${svg(f[2],"",1.8)}<span>${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:''}</span></div>`).join('')}</div>`:''}
- ${filt}${vis.map(s=>`<div class="moment"><h3>${s[1]}</h3><div class="rail">${s[2].map(([o,i])=>card(o,s[0]+i,on.includes(s[0]+i))).join('')}</div></div>`).join('')}`;
+ ${CATALOG[d[2]]?catMoments(d):filt+vis.map(s=>`<div class="moment"><h3>${s[1]}</h3><div class="rail">${s[2].map(([o,i])=>card(o,s[0]+i,on.includes(s[0]+i))).join('')}</div></div>`).join('')}`;
  if(fr){document.querySelectorAll('#today .pc').forEach((c,i)=>{c.classList.add('fresh');c.style.animationDelay=(0.15+i*0.08)+'s'});FRESH=''}}
 $('city').addEventListener('click',e=>{if(e.target.closest('#topv')){HOSTAPP=false;setMode();scrollTo(0,0);return}if(e.target.closest('#peek')){PEEK=!PEEK;renderDays();renderAll()}
  if(e.target.closest('#unl')){if(S.unlock[day])del('unlock',day);else put('unlock',day,{at:Date.now()});seen.add(day);saveSeen();setTimeout(renderDays,0)}});
-$('today').addEventListener('click',e=>{const f=e.target.closest('.fc');if(f){CF=f.dataset.c;renderToday();return}const o=e.target.closest('.pc');
+$('today').addEventListener('click',e=>{if(e.target.closest('#openx')){openExplore();return}const rm=e.target.closest('[data-rm]');if(rm){del('pick',rm.dataset.rm);toast('Back among the ideas');return}if(e.target.closest('.pc.mine'))return;const f=e.target.closest('.fc');if(f){CF=f.dataset.c;renderToday();return}const o=e.target.closest('.pc');
  if(o){const cur=((S.plan[day]||{}).on||[]).slice(),id=o.dataset.o,i=cur.indexOf(id);i<0?cur.push(id):cur.splice(i,1);put('plan',day,{on:cur});return}
  if(e.target.closest('#film'))$('fvid').click();
  if(e.target.closest('#peek')){PEEK=!PEEK;renderAll();renderDays();return}
  if(e.target.closest('#edph'))editPhrase()});
+
+/* ---------- explore (city catalog) ---------- */
+const MOM={m:'Morning',a:'Afternoon',e:'Evening'};
+const art=(c,img)=>`<div class="art">${img?`<i class="eng" style="-webkit-mask-image:url(img/${img}.webp);mask-image:url(img/${img}.webp)"></i>`:svg(c,'',1.15)}</div>`;
+function catMoments(d){const cat=CATALOG[d[2]],items=Object.fromEntries(cat.items.map(x=>[x[0],x])),mine=Object.entries(S.pick).filter(([id,p])=>p.d===d[0]&&items[id]);
+ const left=cat.items.filter(x=>!S.pick[x[0]]).length;
+ const blocks=['m','a','e'].map(m=>{const l=mine.filter(([id,p])=>p.m===m);return l.length?`<div class="moment"><h3>${MOM[m]}</h3><div class="rail">${l.map(([id])=>{const x=items[id];return`<div class="pc mine c-${x[2]}">${art(x[2],x[4])}<div class="tx"><div class="cat">${CATS[x[2]]}</div><h4>${esc(x[1])}</h4><small>${esc(x[3])}</small></div><button class="rmv" type="button" data-rm="${x[0]}" aria-label="Remove ${esc(x[1])}">×</button></div>`}).join('')}</div></div>`:''}).join('');
+ return `${blocks||`<div class="empty" style="margin-top:22px">Nothing chosen yet for today.</div>`}<button class="explore" type="button" id="openx"><span><b>Explore ${C[d[2]][2]}</b><small>${left} ideas to choose from</small></span>${svg('sight','',1.4)}</button>`}
+function openExplore(){const ex=$('explore');ex.hidden=false;document.body.style.overflow='hidden';renderExplore()}
+let XF='all';
+function renderExplore(){const d=dayRow(),cat=CATALOG[d[2]];if(!cat)return;const list=cat.items.filter(x=>!S.pick[x[0]]);
+ const cs=[...new Set(cat.items.map(x=>x[2]))].sort((a,b)=>Object.keys(CATS).indexOf(a)-Object.keys(CATS).indexOf(b));
+ $('exh').innerHTML=`<div><p class="lbl">Choose together</p><h2>${C[d[2]][2]}</h2></div><button type="button" id="exx" aria-label="Close">×</button>`;
+ $('exf').innerHTML=`<button class="fc" type="button" data-c="all" aria-pressed="${XF==='all'}">Everything</button>`+cs.map(c=>`<button class="fc" type="button" data-c="${c}" aria-pressed="${XF===c}">${svg(c,'',2)}${CATS[c]}</button>`).join('');
+ const vis=list.filter(x=>XF==='all'||x[2]===XF);
+ $('exg').innerHTML=vis.length?vis.map(x=>`<button class="xc c-${x[2]}" type="button" data-x="${x[0]}">${art(x[2],x[4])}<span class="tx"><span class="cat">${CATS[x[2]]}</span><b>${esc(x[1])}</b><small>${esc(x[3])}</small>${x[5]?`<em>${esc(x[5])}</em>`:''}</span></button>`).join(''):'<div class="empty">All chosen. Remove one from a day to see it here again.</div>'}
+$('explore').addEventListener('click',e=>{if(e.target.closest('#exx')){$('explore').hidden=true;document.body.style.overflow='';renderToday();return}
+ const f=e.target.closest('.fc');if(f){XF=f.dataset.c;renderExplore();return}
+ const c=e.target.closest('[data-x]');if(!c)return;const d=dayRow(),cat=CATALOG[d[2]],x=cat.items.find(i=>i[0]===c.dataset.x);let pd=d[0],pm='a';
+ const draw=()=>sheet(`<h3 style="font-size:26px">${esc(x[1])}</h3><p class="lbl">${esc(x[3])}</p><p class="lbl" style="margin-top:16px">Which day</p><div class="filt" style="padding-top:8px">${cat.days.map(dd=>{const r=DAYS.find(z=>z[0]===dd);return`<button class="fc" type="button" data-pd="${dd}" aria-pressed="${pd===dd}">${r[1]}</button>`}).join('')}</div><p class="lbl" style="margin-top:12px">When</p><div class="filt" style="padding-top:8px">${Object.entries(MOM).map(([k,v])=>`<button class="fc" type="button" data-pm="${k}" aria-pressed="${pm===k}">${v}</button>`).join('')}</div><div class="btns"><button class="btn pri" type="button" id="padd">Add to our day</button><button class="btn" type="button" data-x>Cancel</button></div>`);
+ draw();$('pane').onclick=ev=>{const a=ev.target.closest('[data-pd]'),b=ev.target.closest('[data-pm]');if(a){pd=a.dataset.pd;draw()}if(b){pm=b.dataset.pm;draw()}if(ev.target.closest('#padd')){close();put('pick',x[0],{d:pd,m:pm,at:Date.now()});renderExplore();const r=DAYS.find(z=>z[0]===pd);toast(`Added to ${r[1]}, ${MOM[pm].toLowerCase()}`)}}});
 
 /* ---------- taste ---------- */
 const TRIP=[12,15,'hu',8,9];
@@ -898,6 +936,7 @@ const LAND=Date.UTC(2026,11,12,11,40);const NOW=()=>{const q=new URLSearchParams
 async function sync(){let list=[];try{const r=await fetch('unlock.json?'+Date.now(),{cache:'no-store'});if(r.ok)list=await r.json()}catch(e){}
  if(NOW()>=LAND&&!list.includes('2026-12-12'))list.push('2026-12-12');
  const u={};for(const d of list){const row=DAYS.find(x=>x[0]===d);if(!row)continue;try{const r=await fetch('d/'+d+'.json?'+Date.now(),{cache:'no-store'});if(!r.ok)continue;const full=await r.json();for(let i=3;i<=8;i++)row[i]=full[i];u[d]={at:1}}catch(e){}}
+ for(const d of Object.keys(u)){const city=DAYS.find(x=>x[0]===d)[2],f=CITYFILE[city];if(f&&!CATALOG[city]){try{const r=await fetch('d/'+f+'.json?'+Date.now(),{cache:'no-store'});if(r.ok)CATALOG[city]=await r.json()}catch(e){}}}
  const changed=JSON.stringify(Object.keys(u).sort())!==JSON.stringify(Object.keys(S.unlock).sort());S.unlock=u;if(changed){renderDays();renderAll();onUnlocks()}}
 sync();setInterval(sync,120000);if(NOW()<LAND)setTimeout(sync,Math.min(LAND-NOW()+1500,2147000000));
 addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
