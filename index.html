@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 #reveal .s2{position:relative;width:120px;height:120px}
 #reveal .s2 i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c23a54,#7a1328 70%);box-shadow:0 10px 30px rgb(140 26 48/.4)}
 #reveal .s2 i:first-child{clip-path:polygon(0 0,55% 0,45% 40%,58% 62%,42% 100%,0 100%);animation:hl 1.1s .9s cubic-bezier(.5,0,.2,1) forwards}
-#reveal .s2 i:last-child{clip-path:polygon(55% 0,100% 0,100% 100%,42% 100%,58% 62%,45% 40%);animation:hr 1.1s .9s cubic-bezier(.5,0,.2,1) forwards}
+#reveal .s2 i:nth-child(2){clip-path:polygon(55% 0,100% 0,100% 100%,42% 100%,58% 62%,45% 40%);animation:hr 1.1s .9s cubic-bezier(.5,0,.2,1) forwards}
 #reveal .s2 b{position:absolute;inset:0;display:grid;place-items:center;color:#f6d9df;font:italic 600 52px "Bodoni Moda",serif;z-index:2;animation:fo .4s .9s forwards}
 @keyframes hl{to{transform:translate(-60px,30px) rotate(-25deg);opacity:0}}@keyframes hr{to{transform:translate(60px,30px) rotate(25deg);opacity:0}}@keyframes fo{to{opacity:0}}
 #reveal .t1{font-size:14px;color:var(--mute);opacity:0;animation:up .6s 1.6s forwards}
@@ -124,7 +124,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .moment{margin-top:28px}.moment h3{font-size:26px;margin-bottom:8px}
 .pc{flex:none;width:min(68vw,250px);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);position:relative;text-align:left;margin-bottom:14px}
 .pc .art{height:118px;display:grid;place-items:center;background:var(--t)}
-.pc .art svg{width:64px;height:64px;color:var(--ti)}
+.pc .art svg{width:64px;height:64px;color:var(--ti)}.pc .art svg.sk{width:100%;height:100%;padding:10px 14px 8px;stroke-width:1.1;vector-effect:non-scaling-stroke}.pc .art svg.sk *{vector-effect:non-scaling-stroke}
 .pc .art .ring{width:80px;height:80px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ti) 40%,transparent);display:grid;place-items:center;background:color-mix(in srgb,var(--card) 55%,transparent)}
 .pc .tx{padding:12px 14px 14px}
 .pc .cat{font-size:12px;font-weight:600;color:var(--ti)}
@@ -304,6 +304,17 @@ body[data-tab=taste] .fab{display:flex}
 </style>
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
+<style>
+#dino{position:fixed;inset:0;z-index:70;background:var(--bg);display:grid;grid-template-rows:1fr auto;text-align:center}
+#dino[hidden]{display:none}#dc{width:100%;height:100%;display:block}
+#dino .tx{padding:0 24px max(40px,env(safe-area-inset-bottom))}
+#dino .l1{font:italic 400 22px/1.3 "Bodoni Moda",serif;color:var(--mute);margin:0;opacity:0;animation:up .8s .8s forwards}
+#dino h2{font-size:40px;margin:6px 0 22px;opacity:0;animation:up .8s 1.6s forwards}
+#dino button{min-height:50px;padding:0 30px;border-radius:25px;background:var(--bx);color:#fff;font-weight:600;opacity:0;animation:up .8s 2.4s forwards}
+#dsvg{width:min(80vw,420px);margin:auto;animation:spin 6s linear infinite;transform-style:preserve-3d}
+@keyframes spin{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
+</style>
+<div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
 <div id="reveal" hidden role="dialog" aria-modal="true"><div class="s2"><i></i><i></i><b id="rvn"></b></div><p class="t1" id="rv1"></p><h2 id="rv2"></h2><p class="t2">is open.</p><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
@@ -311,10 +322,113 @@ body[data-tab=taste] .fab{display:flex}
 /* ---------- data ---------- */
 const RN={1:'Piemonte',2:"Valle d'Aosta",3:'Lombardia',4:'Trentino-Alto Adige',5:'Veneto',6:'Friuli',7:'Liguria',8:'Emilia-Romagna',9:'Toscana',10:'Umbria',11:'Marche',12:'Lazio',13:'Abruzzo',14:'Molise',15:'Campania',16:'Puglia',17:'Basilicata',18:'Calabria',19:'Sicilia',20:'Sardegna',hu:'Hungary'};
 const CAT={b:'Breakfast',s:'Savoury & street food',p:'Pasta & mains',d:'Sweet',w:'Wine & drinks'};
-const D=[];
+const D=[
+// Lazio
+['maritozzo',12,'b','Maritozzo con la panna','Soft bun split and filled with cream · Regoli'],
+['caffe',12,'w',"Gran caffè at Sant'Eustachio",'Sweet, foamy, drunk standing at the bar'],
+['suppli',12,'s','Supplì','Fried rice ball with a string of mozzarella · Supplizio'],
+['pizzabianca',12,'s','Pizza bianca','Salted, oiled, eaten warm from paper'],
+['giudia',12,'s','Carciofi alla giudia','Whole artichoke, fried until it opens like a flower'],
+['carbonara',12,'p','Carbonara','Guanciale, egg yolk, pecorino, pepper'],
+['cacio',12,'p','Cacio e pepe','Only pecorino and black pepper'],
+['amatriciana',12,'p','Amatriciana','Guanciale, tomato, pecorino'],
+['gricia',12,'p','Gricia','Carbonara without the egg'],
+['saltimbocca',12,'p','Saltimbocca alla romana','Veal, prosciutto and sage'],
+['gelato',12,'d','Gelato at Giolitti','Since 1900, near the Pantheon'],
+['visciole',12,'d','Crostata ricotta e visciole','Ricotta and sour cherry tart'],
+// Campania
+['sfogliatella',15,'b','Sfogliatella riccia','Crisp shell-shaped layers, ricotta inside · Attanasio'],
+['caffenap',15,'w','Caffè napoletano','Short and strong · Gambrinus or Caffè Mexico'],
+['margherita',15,'p','Pizza margherita','The original · Da Michele or Sorbillo'],
+['pizzafritta',15,'s','Pizza fritta','Folded and fried, filled with ricotta'],
+['frittatina',15,'s','Frittatina','Fried pasta, béchamel and peas'],
+['bufala',15,'s','Mozzarella di bufala','Eat it at room temperature'],
+['cuoppo',15,'s','Cuoppo','Paper cone of fried seafood'],
+['vongole',15,'p','Spaghetti alle vongole','Clams, garlic, parsley, white wine'],
+['genovese',15,'p','Genovese','Slow onion ragù, despite the name'],
+['baba',15,'d','Babà','Rum-soaked yeast cake · Scaturchio'],
+['struffoli',15,'d','Struffoli','Christmas honey balls with sprinkles'],
+['limoncello',15,'w','Limoncello','Ice cold, after dinner'],
+// Emilia-Romagna
+['mortadella',8,'s','Mortadella','Bologna, sliced thin · Tamburini'],
+['tigelle',8,'s','Tigelle','Small warm flatbreads for cured meats'],
+['gnoccofritto',8,'s','Gnocco fritto','Puffed fried dough'],
+['parmigiano',8,'s','Parmigiano Reggiano','Try a 30-month piece'],
+['balsamico',8,'s','Aceto balsamico tradizionale','Drops of a 25-year-old · Acetaia Giusti'],
+['culatello',8,'s','Culatello','The finest cut of Parma pork'],
+['tortellini',8,'p','Tortellini in brodo','Tiny filled pasta in capon broth'],
+['tagliatelle',8,'p','Tagliatelle al ragù','The real "bolognese"'],
+['lasagne',8,'p','Lasagne verdi','Green spinach pasta, ragù, béchamel'],
+['anolini',8,'p','Anolini in brodo','Parma\'s own, on the way to Malpensa'],
+['zampone',8,'p','Zampone or cotechino','Modena\'s Christmas sausage, with lentils'],
+['certosino',8,'d','Certosino','Bologna\'s spiced Christmas cake'],
+// Toscana
+['lampredotto',9,'s','Lampredotto','Tripe sandwich from a cart · Pollini'],
+['crostini',9,'s','Crostini di fegatini','Chicken-liver toasts'],
+['schiacciata',9,'s','Schiacciata','Oily Florentine flatbread · All\'Antico Vinaio'],
+['ribollita',9,'p','Ribollita','Bread and black-cabbage soup'],
+['pappardelle',9,'p','Pappardelle al cinghiale','Wide pasta, wild boar ragù'],
+['fiorentina',9,'p','Bistecca alla fiorentina','T-bone, served rare, by the kilo'],
+['cantucci',9,'d','Cantucci','Almond biscuits for dipping'],
+// Hungary
+['langos',"hu",'s','Lángos','Fried dough, sour cream, cheese'],
+['kurtos','hu','d','Kürtőskalács','Chimney cake from the market'],
+['gulyas','hu','p','Gulyás','Paprika beef soup'],
+['paprikas','hu','p','Chicken paprikás','With nokedli dumplings'],
+['dobos','hu','d','Dobos torte','Layers under a caramel top'],
+['beigli','hu','d','Beigli','Walnut and poppy-seed Christmas roll'],
+['palinka','hu','w','Pálinka','Fruit brandy, one small glass'],
+['forralt','hu','w','Forralt bor','Mulled wine at the Christmas market'],
+// rest of Italy
+['panettone',3,'d','Panettone','Milan\'s Christmas bread, everywhere in December'],
+['risotto',3,'p','Risotto alla milanese','Saffron risotto'],
+['cotoletta',3,'p','Cotoletta alla milanese','Breaded veal on the bone'],
+['pandoro',5,'d','Pandoro','Verona\'s star-shaped Christmas cake'],
+['tiramisu',5,'d','Tiramisù','Born in the Veneto · try Pompi in Rome'],
+['spritz',5,'w','Spritz','Aperitivo, the Venetian way'],
+['vitello',1,'p','Vitello tonnato','Cold veal in tuna sauce'],
+['bicerin',1,'w','Bicerin','Coffee, chocolate and cream, layered'],
+['focaccia',7,'s','Focaccia genovese','Soft, salty, dimpled'],
+['pesto',7,'p','Trofie al pesto','Basil, pine nuts, Ligurian oil'],
+['farinata',7,'s','Farinata','Chickpea pancake'],
+['cannolo',19,'d','Cannolo','Crisp tube, sheep ricotta'],
+['arancina',19,'s','Arancina','Sicily\'s big fried rice ball'],
+['norma',19,'p','Pasta alla Norma','Aubergine, tomato, salted ricotta'],
+['cassata',19,'d','Cassata','Ricotta, sponge, candied fruit'],
+['culurgiones',20,'p','Culurgiones','Potato-filled pasta, closed like wheat'],
+['seadas',20,'d','Seadas','Fried cheese pastry with honey'],
+['carasau',20,'s','Pane carasau','Paper-thin shepherd\'s bread'],
+['orecchiette',16,'p','Orecchiette con cime di rapa','Little ears with turnip greens'],
+['burrata',16,'s','Burrata','Mozzarella filled with cream'],
+['pasticciotto',16,'b','Pasticciotto','Custard tart from Lecce'],
+['speck',4,'s','Speck','Smoked ham from the Alps'],
+['canederli',4,'p','Canederli','Bread dumplings in broth'],
+['strudel',4,'d','Apfelstrudel','Apple strudel'],
+['fontina',2,'s','Fontina','Alpine cheese'],['fonduta',2,'p','Fonduta','Fontina fondue'],['valdostana',2,'w','Caffè alla valdostana','Shared from a wooden cup'],
+['frico',6,'s','Frico','Crisp cheese and potato'],['sandaniele',6,'s','Prosciutto San Daniele','Sweet, delicate ham'],['gubana',6,'d','Gubana','Spiral nut cake'],
+['tortatesto',10,'s','Torta al testo','Griddled flatbread'],['tartufo',10,'p','Black truffle','On eggs or pasta'],['norcia',10,'s','Norcia salumi','Cured meats of Norcia'],
+['ascolana',11,'s',"Olive all'ascolana",'Stuffed fried olives'],['vincisgrassi',11,'p','Vincisgrassi','Rich baked lasagne'],
+['arrosticini',13,'p','Arrosticini','Lamb skewers'],['confetti',13,'d','Confetti di Sulmona','Sugared almonds'],
+['cavatelli',14,'p','Cavatelli','Hand-rolled pasta'],['pampanella',14,'p','Pampanella','Peppery roast pork'],
+['cruschi',17,'s','Peperoni cruschi','Crisp dried peppers'],['matera',17,'s','Pane di Matera','Durum-wheat bread'],
+['nduja',18,'s',"'Nduja",'Spicy spreadable salami'],['tropea',18,'s','Tropea onion','Sweet red onion'],['liquirizia',18,'d','Calabrian liquorice','Pure, strong, black'],
+];
 // wine glasses: [id, region, name, note]
-const W={};
-const SES=[];
+const W={
+ fiano:[15,'Fiano di Avellino','White, hazelnut and honey'],greco:[15,'Greco di Tufo','White, mineral'],
+ lambrusco:[8,'Lambrusco di Sorbara','Pink, sparkling, dry'],pignoletto:[8,'Pignoletto','Light white bubbles'],
+ franciacorta:[3,'Franciacorta','Lombardy\'s sparkling, to open the evening'],verdicchio:[11,'Verdicchio dei Castelli di Jesi','White, almond finish'],gewurz:[4,'Gewürztraminer, Alto Adige','White, rose and lychee'],vermentino:[20,'Vermentino di Gallura','White, salt and herbs'],
+ ribolla:[6,'Ribolla Gialla','White opener, crisp'],chianti:[9,'Chianti Classico','Red, cherry, Sangiovese'],sagrantino:[10,'Sagrantino di Montefalco','Red, dark and grippy'],barolo:[1,'Barolo','Red, the king of Piemonte'],
+ vinsanto:[9,'Vin Santo','With the cantucci'],passito:[19,'Passito di Pantelleria','Apricot and honey'],recioto:[5,'Recioto della Valpolicella','Sweet red'],tokaji:['hu','Tokaji Aszú','Bring a bottle from Budapest'],
+};
+const SES=[
+ {id:'s13',d:'2026-12-13',t:'Rimessa Roscioli, red tasting',w:'Sun 13 · Rome',g:['r13a','r13b','r13c','r13d'],free:1},
+ {id:'s16',d:'2026-12-16',t:'Naples whites, with seafood',w:'Wed 16 · Naples',g:['fiano','greco']},
+ {id:'s23',d:'2026-12-23',t:'Bologna, the Quadrilatero',w:'Wed 23 · Bologna',g:['lambrusco','pignoletto']},
+ {id:'s24',d:'2026-12-24',t:'Christmas Eve whites, with the fish',w:'Thu 24 · Florence',g:['franciacorta','verdicchio','gewurz','vermentino']},
+ {id:'s25',d:'2026-12-25',t:'Christmas lunch reds',w:'Fri 25 · Florence',g:['ribolla','chianti','sagrantino','barolo']},
+ {id:'s25d',d:'2026-12-25',t:'Christmas night, sweet wines',w:'Fri 25 · Florence',g:['vinsanto','passito','recioto','tokaji']},
+];
 const C={rome:[12.4964,41.9028,'Rome',12],naples:[14.2681,40.8518,'Naples',15],budapest:[19.0402,47.4979,'Budapest','hu'],bologna:[11.3426,44.4949,'Bologna',8],modena:[10.9252,44.6471,'Modena',8],florence:[11.2558,43.7696,'Florence',9],parma:[10.3279,44.8015,'Parma',8],malpensa:[8.7231,45.6301,'Malpensa',3]};
 const FCO=[12.2508,41.8003];
 const ROUTE=['rome','naples','budapest','bologna','modena','florence','parma','malpensa'];
@@ -347,30 +461,132 @@ book:'<path d="M24 12c-5-3-12-3-17-1v26c5-2 12-2 17 1 5-3 12-3 17-1V11c-5-2-12-2
 camera:'<path d="M6 16h8l3-5h14l3 5h8v22H6z"/><circle cx="24" cy="26" r="7"/><circle cx="36" cy="21" r="1"/>',
 film:'<rect x="5" y="13" width="28" height="22" rx="2"/><path d="M33 21l10-6v18l-10-6z"/>'};
 const PIN='<path d="M24 46C24 46 9 30.5 9 19a15 15 0 0 1 30 0c0 11.5-15 27-15 27z" fill="#8c1a30"/><circle cx="24" cy="19" r="10.2" fill="#fff"/><ellipse cx="24" cy="19.3" rx="7.2" ry="5.6" fill="#f6dce1" stroke="#8c1a30" stroke-width="1.5"/><ellipse cx="21.4" cy="19.3" rx="1.3" ry="2.3" fill="#8c1a30"/><ellipse cx="26.6" cy="19.3" rx="1.3" ry="2.3" fill="#8c1a30"/>';
+// line sketches of specific places and works, viewBox 0 0 120 80
+const SK={
+'Trevi Fountain':'<path d="M6 52V12h108v40M6 12h108M6 16h108M10 9h100"/><path d="M47 52V28a13 13 0 0 1 26 0v24"/><path d="M16 20v32M26 20v32M36 20v32M84 20v32M94 20v32M104 20v32"/><path d="M14 26h6v8h-6zM30 26h6v8h-6zM84 26h6v8h-6zM100 26h6v8h-6z"/><circle cx="60" cy="34" r="2.6"/><path d="M60 37v7M55 44l5-3 5 3M53 49c2-2 5-3 7-3s5 1 7 3"/><path d="M40 52c4 2 6 5 10 5M80 52c-4 2-6 5-10 5M22 52c6 4 10 3 16 6M98 52c-6 4-10 3-16 6"/><path d="M4 62c12 3 24-2 36 1s26-3 40 0 24-2 36 1"/><path d="M8 68c10 2 22-1 34 1s26-2 38 0 22-1 32 1M2 74h116"/>',
+'The Pantheon':'<path d="M32 31a28 20 0 0 1 56 0"/><path d="M57 11h6"/><path d="M20 35L60 19l40 16z"/><path d="M20 35h80M22 39h76"/><path d="M27 39v26M35 39v26M43 39v26M51 39v26M69 39v26M77 39v26M85 39v26M93 39v26"/><path d="M58 39v26M62 39v26" stroke-dasharray="2 2"/><path d="M16 65h88M12 69h96M8 73h104"/><path d="M42 29h36"/>',
+'Ecstasy of Saint Teresa':'<path d="M60 4v24M52 5l4 22M68 5l-4 22M44 8l8 20M76 8l-8 20M37 12l12 17M83 12l-12 17"/><path d="M22 66c8-8 20-12 34-9 12 2 26 1 38-6 6 3 5 10-2 14-18 6-50 7-70 1z"/><path d="M30 60c4-8 10-12 16-12M38 52c-3-6-2-12 3-15 4-2 9 0 10 4 2 6-1 12-5 15"/><circle cx="44" cy="35" r="4.5"/><path d="M40 36c-2 2-2 4 0 6"/><circle cx="78" cy="30" r="4"/><path d="M74 35c-4 6-4 14 2 20M82 35c2 6 2 12-1 18M86 28c5-4 10-3 12 1M86 33c6 0 10 3 11 7"/><path d="M76 42l-16 8M60 50l3-3M60 50l3 1"/>',
+'Caravaggio|San Luigi dei Francesi':'<path d="M4 4h112v72H4z"/><path d="M62 10h28v14H62zM76 10v14M62 17h28"/><path d="M100 12L34 48" stroke-dasharray="1.5 3"/><path d="M12 52h52v4H12zM16 56v16M60 56v16"/><circle cx="20" cy="40" r="4"/><circle cx="34" cy="34" r="4"/><circle cx="48" cy="38" r="4"/><circle cx="58" cy="44" r="3.5"/><path d="M15 52c0-5 2-8 5-8s5 3 5 8M29 52c0-8 2-13 5-13s5 5 5 13M43 52c0-6 2-9 5-9s5 3 5 9"/><path d="M34 40l-3-4"/><circle cx="100" cy="36" r="4"/><path d="M96 42c-2 8-2 18 0 30M104 42c2 8 2 18 0 30M96 45l-18 1-3 2"/><circle cx="90" cy="40" r="3.5"/><path d="M87 45v27M93 45v27"/>',
+'Caravaggio|Santa Maria del Popolo':'<path d="M4 4h112v72H4z"/><path d="M30 34c4-12 26-16 46-12 8 2 14 0 18-6l6 3-3 9c-2 4-6 6-8 9v31M40 36c-3 8-3 22-1 35M52 38v33M86 44v27"/><path d="M98 15c2-2 6-1 6 3l-4 4M100 18h2"/><path d="M78 20c-6-3-12-3-18-1" stroke-dasharray="2 2"/><path d="M14 72c10-4 22-4 32-1"/><circle cx="22" cy="58" r="4"/><path d="M26 60c6 2 12 4 16 8M18 54l-6-12M26 54l4-12"/><path d="M14 64c6 2 10 6 12 8"/>',
+'Gran caffè':'<path d="M38 40h40v6a20 20 0 0 1-40 0z"/><path d="M78 43h5a6 6 0 0 1 0 12h-7"/><path d="M26 66c10 4 54 4 64 0M32 63h52"/><ellipse cx="58" cy="40" rx="20" ry="3"/><path d="M52 40c2-1.5 6-2 10-1"/><path d="M50 32c-3-3 3-6 0-10M58 32c-3-3 3-6 0-10M66 32c-3-3 3-6 0-10"/><path d="M50 14c-4-2-6-6-5-10M50 14c4-2 6-6 5-10M70 14c-4-2-6-6-5-10M70 14c4-2 6-6 5-10M54 12c2 4 10 4 12 0M60 8v6M58 10h4"/>',
+'Gelato':'<path d="M46 40l14 36 14-36"/><path d="M48 46l20 8M52 56l12 6M50 42l22 12" opacity=".7"/><path d="M42 40c-4-10 6-18 12-14 2-8 14-10 18-2 8-2 12 8 6 16z"/><path d="M48 26c-2-10 8-16 14-12 6-4 14 2 12 10"/><path d="M70 20l16-14M84 4l6 4"/>',
+'Christmas market|Piazza Navona':'<path d="M58 4l2-2 2 2v44h-4z"/><path d="M50 48h20l-3 6H53z"/><path d="M42 54c4-6 10-6 18-6s14 0 18 6"/><path d="M30 62c10-6 50-6 60 0"/><path d="M6 46l10-8 10 8M6 46v24h20V46M94 46l10-8 10 8M94 46v24h20V46"/><path d="M4 26c14 8 26 8 40 0M76 26c14 8 26 8 40 0"/><circle cx="12" cy="30" r="1"/><circle cx="24" cy="32" r="1"/><circle cx="36" cy="29" r="1"/><circle cx="84" cy="29" r="1"/><circle cx="96" cy="32" r="1"/><circle cx="108" cy="30" r="1"/><path d="M2 74h116"/>',
+'Supplì':'<path d="M24 50c-6-14 8-26 26-26 8 0 12 3 12 3"/><path d="M24 50c4 10 18 14 30 10 4-1 6-3 8-5"/><path d="M62 27l-4 8 6 4-4 8 6 6"/><path d="M96 54c6-14-8-26-26-26-4 0-6 1-6 1"/><path d="M96 54c-4 8-14 12-24 10"/><path d="M64 32c4 2 6 8 4 14s2 10 4 14"/><path d="M62 38c6 0 10 4 10 10" opacity=".6"/><path d="M30 44h2M40 34h2M36 52h2M84 40h2M90 50h2M78 58h2"/>',
+'A cocktail':'<path d="M36 18h48L60 44z"/><path d="M41 23h38"/><path d="M60 44v24M48 70c6-2 18-2 24 0"/><path d="M72 22l10-14"/><circle cx="83" cy="7" r="3"/><circle cx="54" cy="30" r="3"/><path d="M54 27l3-6"/>',
+'Galleria Borghese':'<path d="M14 64V30h92v34"/><path d="M10 30h100M12 26h96"/><path d="M20 26V14h18v12M82 26V14h18v12M18 14h22M80 14h22"/><path d="M44 64V42a16 16 0 0 1 32 0v22"/><path d="M50 64V44M70 64V44M60 64V40"/><path d="M22 36h8v8h-8zM90 36h8v8h-8zM22 50h8v8h-8zM90 50h8v8h-8z"/><path d="M36 64l-8 10h64l-8-10"/><path d="M4 74h112"/>',
+'The Pincio terrace':'<path d="M4 58h112M4 62h112"/><path d="M8 58v-8M16 58v-8M24 58v-8M32 58v-8M40 58v-8M48 58v-8M56 58v-8M64 58v-8M72 58v-8M80 58v-8M88 58v-8M96 58v-8M104 58v-8M112 58v-8M4 50h112"/><path d="M14 16c6-6 26-6 30 0-4 4-26 4-30 0zM29 20v30"/><path d="M84 10c8-6 30-6 34 2-6 4-28 4-34-2zM101 14v36"/><path d="M60 44a8 8 0 0 1 16 0M68 34v2M64 44h8"/><path d="M48 46c6-2 10 0 12 0M76 46c6-1 10 1 14 0"/>',
+'Via Margutta':'<path d="M10 4v70M110 4v70M10 74l36-30M110 74L74 44M46 44V14M74 44V14M46 44h28"/><path d="M14 10h10v14H14zM14 32h10v14H14zM96 10h10v14H96zM96 32h10v14H96zM50 20h6v8h-6zM64 20h6v8h-6z"/><path d="M10 4c6 4 4 10 10 12s2 10 8 14M110 6c-6 4-2 10-8 14"/><path d="M84 44v-16M80 28h8l-2-4h-4z"/><path d="M30 62l4 4M40 54l3 3M88 58l4-4"/>',
+'Via Condotti':'<path d="M54 22V10h4v12M62 22V10h4v12M52 10h8M60 10h8"/><path d="M46 30h28v-8H46z"/><path d="M50 30l-4 8h28l-4-8"/><path d="M40 40h40M34 46h52M28 52h64M22 58h76M16 64h88M10 70h100"/><path d="M60 40V24"/><path d="M18 74c6-6 10-14 4-20M102 74c-6-6-10-14-4-20"/><path d="M58 64v10M62 64v10M56 74h8"/>',
+'Tiramisù':'<path d="M26 34h68v30H26z"/><path d="M26 34l14-12h68l-14 12M94 34l14-12v30L94 64"/><path d="M26 42h68M26 50h68M26 57h68"/><path d="M30 46c4 1 8-1 12 0s8 1 12 0 8-1 12 0 8 1 12 0 8-1 12 0"/><path d="M42 26h2M56 24h2M70 28h2M84 25h2M96 27h2M50 30h2M78 31h2"/><path d="M14 68c20 6 72 6 92 0"/>',
+'Red wine tasting':'<path d="M18 22h14c1 8 0 14-7 16-7-2-8-8-7-16zM25 38v18M20 58h10"/><path d="M46 22h14c1 8 0 14-7 16-7-2-8-8-7-16zM53 38v18M48 58h10"/><path d="M74 22h14c1 8 0 14-7 16-7-2-8-8-7-16zM81 38v18M76 58h10"/><path d="M19 30c4 1 8 1 12 0M47 28c4 1 8 1 12 0M76 33c3 1 7 1 10 0"/><path d="M100 58V30c0-4 3-6 3-10V8h4v12c0 4 3 6 3 10v28z"/><path d="M100 40h10M100 48h10"/><path d="M8 62h108"/>',
+'The Sistine Chapel':'<path d="M4 46c10-4 22-10 34-8 6 1 10 4 14 6"/><path d="M52 44c-4-4-12-6-20-4M38 38l4-6M44 40l6-6M50 44l6-3"/><path d="M56 41c2-1 4-1 5 1"/><path d="M116 36c-12-6-24-8-36-4-6 2-10 4-12 7"/><path d="M68 39c2 0 4 1 4 3M80 32c-4 2-8 6-12 7M84 34c-4 4-8 6-12 6M84 38c-4 2-8 4-12 3"/><path d="M62 42h4" stroke-dasharray="1 2"/>',
+'Mercato Trionfale':'<path d="M6 30h108l-6-12H12z"/><path d="M6 30c0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0 0 3 6 3 6 0"/><path d="M14 56h40v16H14zM66 56h40v16H66z"/><circle cx="22" cy="51" r="5"/><circle cx="33" cy="50" r="5"/><circle cx="45" cy="51" r="5"/><path d="M74 52c0-6 6-8 8-4 2-4 8-2 8 4-4 4-12 4-16 0zM82 48v-6M90 52c0-6 6-8 8-4 2-4 8-2 6 4-4 4-10 4-14 0zM98 48v-6"/><path d="M4 74h112"/>',
+'Pizza al taglio':'<g transform="translate(6 6) scale(.86)"><path d="M10 40h100v20H10z"/><path d="M10 40l12-10h100l-12 10M110 40l12-10v20l-12 10"/><path d="M43 40V60M76 40V60"/><path d="M43 40l12-10M76 40l12-10"/><circle cx="22" cy="47" r="3"/><circle cx="32" cy="52" r="2.5"/><circle cx="56" cy="46" r="3"/><circle cx="66" cy="53" r="2.5"/><path d="M84 46c4 2 8 0 12 2M88 54c4-2 8 0 12-2"/><path d="M4 66c30 6 82 6 112 0"/></g>',
+'The Pietà':'<circle cx="60" cy="14" r="5"/><path d="M54 14c-2-6 2-10 6-10s8 4 6 10"/><path d="M56 19c-12 8-22 26-26 48M64 19c12 8 22 26 26 48"/><path d="M24 67h72"/><path d="M30 46c10-4 20-2 30 4s22 6 32 0"/><circle cx="34" cy="42" r="3.5"/><path d="M60 50c-2 6-1 12 2 17M88 50l6 14M40 44l-8 18"/><path d="M48 44c2 4 2 8 0 12"/>',
+'Michelangelo\'s Moses':'<path d="M40 70V44c0-14 8-24 20-24s20 10 20 24v26"/><circle cx="60" cy="16" r="7"/><path d="M54 10l-3-6M66 10l3-6"/><path d="M56 22c-2 10 0 18 4 24M64 22c2 10 0 18-4 24M60 23v24"/><path d="M80 44h10v26H80z"/><path d="M40 50c-6 4-6 12-2 16M34 70h52"/><path d="M44 56c6 2 12 2 16 0M74 52c-4 2-8 2-12 0"/>',
+'The Colosseum at night':'<path d="M8 66V30c20-14 84-14 104 0v36"/><path d="M8 42c20-10 84-10 104 0M8 54c20-8 84-8 104 0"/><path d="M16 66v-8a4 4 0 0 1 8 0v8M30 66v-8a4 4 0 0 1 8 0v8M44 66v-8a4 4 0 0 1 8 0v8M58 66v-8a4 4 0 0 1 8 0v8M72 66v-8a4 4 0 0 1 8 0v8M86 66v-8a4 4 0 0 1 8 0v8M100 66v-8a4 4 0 0 1 8 0v8"/><path d="M18 50v-4a3 3 0 0 1 6 0v4M32 49v-4a3 3 0 0 1 6 0v4M46 48v-4a3 3 0 0 1 6 0v4M60 48v-4a3 3 0 0 1 6 0v4M74 48v-4a3 3 0 0 1 6 0v4M88 49v-4a3 3 0 0 1 6 0v4"/><path d="M96 10a7 7 0 1 0 6 10 6 6 0 0 1-6-10z"/><path d="M4 70h112"/>',
+'Dinner':'<path d="M8 58h104M16 58v16M104 58v16"/><ellipse cx="42" cy="54" rx="14" ry="3"/><ellipse cx="80" cy="54" rx="14" ry="3"/><path d="M60 54V34c0-4 2-6 2-10v-8h2v8c0 4 2 6 2 10v20z" transform="translate(-3 0)"/><path d="M24 40h8c0 6-1 9-4 10-3-1-4-4-4-10zM28 50v4M92 40h8c0 6-1 9-4 10-3-1-4-4-4-10zM96 50v4"/><path d="M60 10v4M58 12c0-2 2-4 2-4s2 2 2 4"/>'
+};
+Object.assign(SK,{
+'Breakfast|Mercato Centrale, Termini':'<path d="M6 72V40C6 18 114 18 114 40v32"/><path d="M14 72V42c0-16 92-16 92 0v30"/><path d="M60 22v50M34 26v46M86 26v46" opacity=".5"/><path d="M22 58h76v4H22z"/><path d="M40 50h12v3a6 6 0 0 1-12 0zM52 51h2a2 2 0 0 1 0 4h-2"/><path d="M36 58c4 1 16 1 20 0"/><path d="M68 54c2-6 16-6 18 0-2 3-6 4-9 4s-7-1-9-4zM72 54c1-3 2-4 3-5M82 54c-1-3-2-4-3-5"/>',
+'Pizza|Via dei Tribunali':'<path d="M22 64c0-26 16-40 38-40s38 14 38 40"/><path d="M14 64h92M10 70h100"/><path d="M46 64V54a14 14 0 0 1 28 0v10"/><path d="M52 64c0-6 4-8 4-12 2 4 6 6 4 12M58 64c0-4 3-6 3-9 2 3 4 5 3 9" /><path d="M58 24v-8h6v8"/><path d="M80 44l26-30M104 12l6 4-4 4"/>',
+'Pizza|Da Michele':'<circle cx="60" cy="40" r="30"/><path d="M60 13a27 27 0 1 1-.1 0" stroke-dasharray="3 3" opacity=".55"/><ellipse cx="50" cy="32" rx="6" ry="4"/><ellipse cx="70" cy="46" rx="7" ry="4"/><ellipse cx="54" cy="52" rx="5" ry="3.5"/><ellipse cx="70" cy="30" rx="4.5" ry="3"/><path d="M42 44c3-4 8-4 9 0-3 3-7 3-9 0zM62 38c2-4 7-4 8 0-3 2-6 2-8 0zM58 58c2-3 6-3 7 0-2 2-5 2-7 0"/><path d="M14 74h92"/>',
+'Santa Chiara cloister':'<path d="M6 30c12-8 24-8 36 0s24 8 36 0 24-8 36 0"/><path d="M6 30h108" opacity=".5"/><path d="M14 30v34h8V30M38 30v34h8V30M62 30v34h8V30M86 30v34h8V30"/><path d="M14 38l8 6M14 46l8 6M14 54l8 6M22 38l-8 6M22 46l-8 6M22 54l-8 6M38 38l8 6M38 46l8 6M38 54l8 6M46 38l-8 6M46 46l-8 6M46 54l-8 6M62 38l8 6M62 46l8 6M62 54l8 6M70 38l-8 6M70 46l-8 6M70 54l-8 6M86 38l8 6M86 46l8 6M86 54l8 6M94 38l-8 6M94 46l-8 6M94 54l-8 6"/><path d="M22 58h16v-6H22M70 58h16v-6H70"/><path d="M10 22c4-6 8-2 12-6s8 2 12-2M64 20c4-4 8 0 12-4s8 2 12-2M90 22c4-4 8 0 12-4"/><path d="M4 70h112"/>',
+'Nativity workshops':'<path d="M26 66V38l34-18 34 18v28"/><path d="M20 40l40-22 40 22"/><path d="M60 6l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z"/><circle cx="50" cy="48" r="3"/><path d="M46 62c0-6 2-10 4-10s4 4 4 10zM44 62h12"/><circle cx="70" cy="48" r="3"/><path d="M66 62c0-6 2-10 4-10s4 4 4 10z"/><path d="M56 60c2-2 6-2 8 0-2 2-6 2-8 0z"/><circle cx="36" cy="56" r="2.5"/><path d="M33 66c0-4 1-7 3-7s3 3 3 7M32 58l-3-8"/><circle cx="84" cy="56" r="2.5"/><path d="M81 66c0-4 1-7 3-7s3 3 3 7"/><path d="M8 70h104M10 74h100"/>',
+'Seven Works of Mercy':'<path d="M4 4h112v72H4z"/><path d="M38 24c6-6 14-6 18-2 4-6 14-6 18 0"/><circle cx="58" cy="14" r="3"/><circle cx="64" cy="12" r="2"/><path d="M54 20c2-4 10-4 14 0M36 24c-6-4-12-2-14 2M82 22c6-4 12-2 14 2"/><path d="M30 18c-4 2-6 6-4 10M90 18c4 2 6 6 4 10"/><circle cx="20" cy="46" r="3.5"/><circle cx="36" cy="44" r="3.5"/><circle cx="56" cy="48" r="3.5"/><circle cx="76" cy="44" r="3.5"/><circle cx="96" cy="48" r="3.5"/><path d="M16 74c0-12 2-20 4-24s4 12 4 24M32 74c0-14 2-22 4-26s4 14 4 26M52 74c0-12 2-18 4-22s4 10 4 22M72 74c0-14 2-22 4-26s4 14 4 26M92 74c0-12 2-18 4-22s4 10 4 22"/><path d="M86 34h10v8"/>',
+'Pizza fritta':'<path d="M18 54c0-20 20-34 46-34 22 0 38 12 38 26-10 8-30 14-50 14-14 0-26-2-34-6z"/><path d="M18 54c18 2 50 0 84-8"/><path d="M30 40l2 2M44 32l2 2M60 28l2 1M76 30l2 2M88 36l1 2M50 44l2 1M70 40l2 2"/><path d="M8 66c20-6 40-8 56-8l46-6v16c-30 6-70 6-102 2z"/>',
+'Sfogliatella and babà':'<path d="M10 62c4-20 16-34 32-38 8 10 10 26 8 40-12 2-28 0-40-2z"/><path d="M42 24c-4 14-2 28 2 40M36 26c-8 12-10 24-8 36M30 30c-8 10-12 20-12 30M46 30c-2 10 0 22 2 32"/><path d="M76 64V48c0-4-4-6-4-10 0-10 8-16 16-16s16 6 16 16c0 4-4 6-4 10v16z"/><path d="M76 50c8 2 16 2 24 0M74 40c10 2 18 2 28 0"/><path d="M80 34c2-4 6-6 10-6" opacity=".6"/><path d="M4 68h112"/>',
+'Sfogliatella|Attanasio':'<path d="M18 62C22 36 40 16 60 12c18 14 22 34 20 50-20 4-44 4-62 0z"/><path d="M60 12c-6 18-6 34-2 50M52 14c-12 14-18 30-18 48M44 18c-12 12-18 26-20 44M66 16c4 14 4 30 2 46M72 22c4 12 6 26 6 40"/><path d="M84 22l2 2M92 30l2 1M88 40l2 2M98 18l1 2M96 46l2 1"/><path d="M8 68h104"/>',
+'The Veiled Christ':'<path d="M10 60h100v8H10z"/><path d="M12 60c4-6 10-8 16-8"/><path d="M14 52c4-8 12-10 18-8 4 1 6 4 6 8"/><path d="M38 50c10-2 20-4 30-4s20 2 30 6c4 2 6 4 8 8"/><path d="M38 56c14-2 30-2 46 0s16 2 22 4"/><path d="M30 44c2-4 6-6 10-4M44 48c4-3 10-3 14 0M60 46c6-2 14-2 20 1M84 50c6 0 10 3 14 6"/><path d="M48 50l2 6M66 48l1 8M84 50l-2 8" opacity=".6"/><path d="M100 54c2-4 6-6 8-4l-2 8"/>',
+'Pompeii mosaics':'<path d="M14 6h92v68H14z"/><path d="M20 12h80v56H20z" stroke-dasharray="1.5 2.5"/><path d="M30 52c6-8 12-10 22-10 10 0 18-4 22-10l8-2 4 4-4 2c0 4-4 8-8 10-2 6-2 10 0 14M40 46c-2 6-2 10 0 14M52 50v10M62 50v10"/><path d="M78 30l-2-6 4 2"/><path d="M30 52c-4-2-6-6-6-10"/><path d="M84 36c8 6 10 14 8 22"/><path d="M30 62h40" opacity=".5"/><path d="M36 26h48" opacity=".5"/><path d="M42 20h4M50 20h4M58 20h4M66 20h4"/>',
+'Pignasecca market':'<path d="M6 74L40 40V6M114 74L80 40V6M40 40h40"/><path d="M40 14c14 6 26 6 40 0M40 26c14 6 26 6 40 0"/><path d="M46 16v4M54 18v4h3v-4M64 18v5M72 16v4"/><path d="M50 28v5M58 30v4M66 30v5h3v-5"/><path d="M14 62h18v8M24 54h14v6"/><circle cx="18" cy="59" r="2.5"/><circle cx="24" cy="59" r="2.5"/><circle cx="30" cy="51" r="2.5"/><path d="M88 54h16v8H88zM84 62h22"/><path d="M90 50c2-2 4-2 6 0M96 50c2-2 4-2 6 0"/>',
+'Quartieri Spagnoli':'<path d="M18 4v70M102 4v70M18 74l30-24M102 74L72 50M48 50V8M72 50V8"/><path d="M18 16h10v4H18M92 22h10v4H92M18 34h10v4H18M92 40h10v4H92"/><path d="M28 18c14 6 30 6 44 0M28 36c14 6 30 6 44 0"/><path d="M36 20v6M44 22v6h4v-6M60 22v5M66 20v6"/><path d="M34 38v5M42 40v6M54 40v5h4v-5M64 38v6"/><path d="M50 66h12l4-6h-8M52 70a3 3 0 1 0 .1 0M66 70a3 3 0 1 0 .1 0M56 66v-6h-4"/>',
+'Coffee at Gambrinus':'<path d="M20 74V24c0-14 80-14 80 0v50"/><path d="M28 74V28c0-10 64-10 64 0v46"/><path d="M60 14v6M40 18c6 6 34 6 40 0" opacity=".6"/><path d="M44 50h28v5a14 14 0 0 1-28 0z"/><path d="M72 52h3a4 4 0 0 1 0 8h-4"/><path d="M38 70c8 3 36 3 44 0M42 67h36"/><path d="M52 44c-2-2 2-4 0-7M60 44c-2-2 2-4 0-7M68 44c-2-2 2-4 0-7"/><path d="M20 34c-6 4-6 12 0 16M100 34c6 4 6 12 0 16"/>',
+'Piazza del Plebiscito':'<path d="M44 38a16 14 0 0 1 32 0"/><path d="M58 24v-4h4v4M60 20v-4"/><path d="M42 42h36l-18-8zM42 42v20h36V42"/><path d="M48 46v16M54 46v16M66 46v16M72 46v16"/><path d="M4 50c10-6 24-8 38-8M116 50c-10-6-24-8-38-8"/><path d="M6 50v14M12 48v16M18 46v18M24 45v19M30 44v20M36 43v21M114 50v14M108 48v16M102 46v18M96 45v19M90 44v20M84 43v21"/><path d="M2 66h116"/><path d="M4 74c30-6 82-6 112 0" opacity=".5"/>',
+"Sunset at Castel dell'Ovo":'<path d="M38 56V42h10v-6h8v6h20v-4h8v4h8v14"/><path d="M44 42v-4h4v4M80 38v-4h4v4"/><path d="M30 56h70l6 6H24z"/><path d="M66 22a8 8 0 1 1 16 0"/><path d="M2 46l18-14 8 6 10-8 10 10" opacity=".5"/><path d="M4 66c8-2 16 2 24 0s16-2 24 0 16 2 24 0 16-2 24 0 12 2 16 0M10 72c8-2 16 2 24 0s16-2 24 0 16 2 24 0 16-2 24 0"/><path d="M74 12v-4M86 16l3-3M62 16l-3-3"/>',
+'Seafood dinner':'<ellipse cx="54" cy="50" rx="40" ry="14"/><ellipse cx="54" cy="48" rx="28" ry="8"/><path d="M34 46c6-4 12 2 18-2s12 2 18-2 8 2 10 0M36 50c8-2 14 2 22-1s14 1 20-1"/><path d="M40 42c2-3 6-3 7 0-2 2-5 2-7 0zM62 52c2-3 6-3 7 0-2 2-5 2-7 0zM56 41c2-3 6-3 7 0"/><path d="M98 14h12c1 8 0 14-6 16-6-2-7-8-6-16zM104 30v18M99 50h10"/><path d="M99 20c3 1 6 1 10 0"/>',
+'Fish market|Porta Nolana':'<path d="M8 48h46v20H8zM64 48h48v20H64z"/><path d="M14 42c6-6 18-6 24 0-6 6-18 6-24 0zM38 42l6-5v10z"/><path d="M20 34c6-5 16-5 22 0-6 5-16 5-22 0zM42 34l5-4v8z"/><path d="M70 40c8-7 22-7 30 0-8 7-22 7-30 0zM100 40l6-5v10z"/><circle cx="76" cy="39" r="1"/><circle cx="20" cy="41" r="1"/><path d="M72 56l3 3M80 54l3 3M90 56l3 3M100 54l3 3M14 56l3 3M24 54l3 3M36 56l3 3"/><path d="M60 8v16M52 24h16l-4 6h-8z"/><path d="M4 74h112"/>',
+'Pompeii':'<path d="M2 40l24-24 10 6 12-10 22 24" /><path d="M30 20c4-4 8-6 10-12M34 18c0-4 2-6 4-8" opacity=".5"/><path d="M16 70V46M26 70V46M36 70V50M46 70V46M14 46h14M24 44h4" /><path d="M66 70V40M78 70V40M90 70V44M102 70V40M64 40h40M62 36h44"/><path d="M84 36l-4-8h8z" opacity=".4"/><path d="M4 70h112M8 74h104"/><path d="M50 62h10v8H50z"/>',
+'Villa of the Mysteries':'<path d="M4 8h112v64H4z"/><path d="M4 20h112M4 62h112"/><circle cx="20" cy="28" r="3"/><path d="M16 60c0-14 2-24 4-28s4 14 4 28"/><circle cx="42" cy="28" r="3"/><path d="M38 60c0-14 2-24 4-28s4 14 4 28M46 38l6-4"/><circle cx="66" cy="30" r="3"/><path d="M62 60c-2-8 0-20 4-26 4 6 6 18 4 26"/><path d="M56 26c4-8 16-8 22 2" /><circle cx="92" cy="28" r="3"/><path d="M86 60c4-10 4-20 6-28 4 6 8 16 10 28M86 36l-8 10"/>',
+'Lunch in Pompei':'<path d="M10 58h100"/><ellipse cx="42" cy="52" rx="20" ry="5"/><path d="M30 50c4-4 8 0 12-3s8 0 12-2"/><path d="M78 30c4-10 16-12 22-4-2 8-16 12-22 4zM78 30c6-2 14-4 22-4M70 22c4-6 10-8 14-6M84 20l4-8"/><ellipse cx="86" cy="50" rx="8" ry="6"/><path d="M82 46c2-1 6-1 8 0"/>'
+});
+Object.assign(SK,{
+'Thermal spa':'<path d="M6 30c0-12 12-12 12 0v22M18 30c0-12 12-12 12 0v22M30 30c0-12 12-12 12 0v22M78 30c0-12 12-12 12 0v22M90 30c0-12 12-12 12 0v22M102 30c0-12 12-12 12 0v22"/><path d="M42 30c0-18 36-18 36 0v22"/><path d="M4 52h112"/><path d="M8 58c8 2 16-2 24 0s16 2 24 0 16-2 24 0 16 2 24 0 8-2 8 0M14 64c8 2 16-2 24 0s16 2 24 0 16-2 24 0 16 2 18 0"/><path d="M48 44c-3-3 3-5 0-9M60 44c-3-3 3-5 0-9M72 44c-3-3 3-5 0-9" opacity=".6"/><path d="M4 70h112"/>',
+'Hungarian dinner':'<path d="M28 34h64v6c0 14-14 24-32 24S28 54 28 40z"/><path d="M28 34c-6 0-8-4-4-6M92 34c6 0 8-4 4-6"/><path d="M40 20L60 6l20 14"/><path d="M60 6v28" opacity=".4"/><path d="M36 30c6-3 12 1 18-1s12 2 18-1 8 1 12 0"/><path d="M48 22c-2-3 2-5 0-8M72 22c-2-3 2-5 0-8"/><path d="M40 72l6-8 6 8M56 72l4-10 4 10M68 72l6-8 6 8"/><path d="M98 50c4-8 12-8 14-2-2 6-10 8-14 2zM98 50l-6 6"/>',
+'Breakfast|Salt x Cause':'<path d="M14 56c0-14 12-24 30-24s30 10 30 24z"/><path d="M14 56h60"/><path d="M28 42l4 6M40 38l3 8M52 40l2 7M62 44l2 5"/><path d="M84 40h20v5a10 10 0 0 1-20 0z"/><path d="M104 42h3a3 3 0 0 1 0 6h-4"/><path d="M80 62c6 2 22 2 28 0"/><path d="M90 34c-2-2 2-4 0-6M98 34c-2-2 2-4 0-6"/><path d="M8 66h104"/>',
+'Breakfast|Vaj Só Bors':'<path d="M14 44h48l-4 18H18z"/><path d="M16 44c2-8 10-12 22-12s20 4 22 12"/><path d="M30 38h14v6H30z"/><path d="M78 42h22v5a11 11 0 0 1-22 0z"/><path d="M100 44h3a3.5 3.5 0 0 1 0 7h-4"/><path d="M74 64c6 2 24 2 30 0"/><path d="M86 36c-2-2 2-4 0-7M94 36c-2-2 2-4 0-7"/><path d="M8 68h104"/>',
+'Buda Castle':'<path d="M42 36a10 10 0 0 1 20 0"/><path d="M52 26v-4"/><path d="M24 50V38h56v12M96 50V40h14v10M24 38h56"/><path d="M30 44h4M40 44h4M60 44h4M70 44h4"/><path d="M2 58c20-10 40-12 58-8s40 2 58-6"/><path d="M4 66h112"/><path d="M14 66V52M100 66V50"/><path d="M14 52c20 10 66 10 86-2" /><path d="M24 60v6M34 62v4M44 63v3M70 63v3M80 62v4M90 60v6" opacity=".5"/><path d="M4 74c10-2 20 2 30 0s20-2 30 0 20 2 30 0 14-2 22 0"/>',
+'Lunch|Hunyadi Lakásbisztró':'<path d="M24 40h52v4c0 12-12 20-26 20s-26-8-26-20z"/><path d="M20 40h60"/><path d="M34 32c-3-3 3-5 0-9M50 32c-3-3 3-5 0-9M66 32c-3-3 3-5 0-9"/><path d="M76 50l22-26 3 3-20 26"/><path d="M90 8h22v26H90zM101 8v26M90 21h22"/><path d="M8 70h104"/>',
+"Fishermen's Bastion":'<path d="M8 62V44h104v18"/><path d="M14 62V52a5 5 0 0 1 10 0v10M30 62V52a5 5 0 0 1 10 0v10M80 62V52a5 5 0 0 1 10 0v10M96 62V52a5 5 0 0 1 10 0v10"/><path d="M48 62V36h24v26"/><path d="M46 36l14-24 14 24"/><path d="M54 62v-10a6 6 0 0 1 12 0v10"/><path d="M14 44V30h12v14M12 30l8-14 8 14M94 44V30h12v14M92 30l8-14 8 14"/><path d="M34 44v-6h8v6M32 38l5-9 5 9M78 44v-6h8v6M76 38l5-9 5 9"/><path d="M4 66h112M2 72h116"/>',
+'Shoes on the Danube':'<path d="M4 46h112M4 50h112"/><path d="M4 58c10-2 20 2 30 0s20-2 30 0 20 2 30 0 14-2 22 0M4 66c10-2 20 2 30 0s20-2 30 0 20 2 30 0 14-2 22 0"/><path d="M14 46v-4c0-2 1-3 3-3h4l5 4v3M34 46v-6c0-2 1-3 3-3h3l6 6v3M54 46v-3c0-2 1-2 3-2h3l3 3v2M70 46v-5c0-2 2-3 3-3h4l6 5v3M92 46v-4c0-2 1-3 3-3h3l5 4v3"/><path d="M4 74h112" opacity=".4"/>',
+"Christmas market|St Stephen's Basilica":'<path d="M46 34a14 12 0 0 1 28 0"/><path d="M60 22v-6M58 18h4"/><path d="M44 34h32v22H44z"/><path d="M50 56V46a10 10 0 0 1 20 0v10"/><path d="M30 56V24h10v32M80 56V24h10v32M30 24l5-8 5 8M80 24l5-8 5 8"/><path d="M6 60h108"/><path d="M8 72V62l8-6 8 6v10M96 72V62l8-6 8 6v10"/><path d="M58 74l2-8 2 8M54 66l6-12 6 12"/><path d="M26 64c10 6 22 6 30 0M64 64c10 6 22 6 30 0"/><circle cx="34" cy="67" r=".8"/><circle cx="44" cy="68" r=".8"/><circle cx="76" cy="68" r=".8"/><circle cx="86" cy="67" r=".8"/>',
+'Vajdahunyad Castle':'<path d="M20 46V24l6-10 6 10v22"/><path d="M32 46V32h46v14"/><path d="M78 46V20h12v26"/><path d="M76 20l8-12 8 12"/><path d="M42 46V38a5 5 0 0 1 10 0v8M58 46V38a5 5 0 0 1 10 0v8"/><path d="M32 32l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 4-4 2 2"/><path d="M4 46h112"/><path d="M20 52V62l6 6 6-6V52M78 52v14h12V52" opacity=".4"/><path d="M8 56c10-2 20 2 30 0s20-2 30 0 20 2 30 0" opacity=".5"/><path d="M8 72c10-2 20 2 30 0s20-2 30 0 20 2 30 0 12-2 16 0"/>',
+'Great Market Hall':'<path d="M10 72V40l50-28 50 28v32"/><path d="M10 40h100"/><path d="M20 40l10-6 10 6 10-6 10 6 10-6 10 6 10-6 10 6" /><path d="M30 34l10-6 10 6 10-6 10 6 10-6 10 6" opacity=".6"/><path d="M44 72V56a16 16 0 0 1 32 0v16"/><path d="M60 40v32" opacity=".4"/><path d="M18 50h12v10H18zM90 50h12v10H90z"/><path d="M4 72h112"/>',
+'Szabó Library':'<path d="M8 74V14h104v60"/><path d="M8 28h104M8 44h104M8 60h104"/><path d="M14 28V18M18 28V16M22 28V19M28 28V17M32 28V18M40 28V16M46 28V19M52 28V17M74 28V18M80 28V16M86 28V19M92 28V17M98 28V18M104 28V16M14 44V34M20 44V32M26 44V35M32 44V33M40 44V34M78 44V33M84 44V35M90 44V32M98 44V34M104 44V33"/><path d="M60 4v6M52 18h16M54 18l-4 6M66 18l4 6M60 10v8"/><circle cx="50" cy="25" r="1"/><circle cx="70" cy="25" r="1"/><path d="M58 74L66 30M64 74l8-44M60 62h7M62 50h7M64 38h7"/>',
+'Christmas market|Vörösmarty Square':'<path d="M6 70V46l12-10 12 10v24M36 70V46l12-10 12 10v24M66 70V46l12-10 12 10v24"/><path d="M6 46h24M36 46h24M66 46h24"/><path d="M10 54h16v4H10zM40 54h16v4H40zM70 54h16v4H70z"/><path d="M4 22c10 8 22 8 32 0s22-8 32 0 22 8 32 0" /><circle cx="12" cy="26" r=".9"/><circle cx="24" cy="29" r=".9"/><circle cx="46" cy="26" r=".9"/><circle cx="58" cy="25" r=".9"/><circle cx="80" cy="28" r=".9"/><circle cx="92" cy="26" r=".9"/><path d="M98 50h12v14a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><path d="M110 54h3a3 3 0 0 1 0 6h-3M101 44c-2-2 2-4 0-6M106 44c-2-2 2-4 0-6"/><path d="M2 72h116"/>',
+'Lunch|Fecske Presszó':'<path d="M22 22c10-2 18 2 24 8 4-6 14-10 26-8-6 4-12 10-16 16l14 4c-8 2-16 0-20-4-6 4-14 6-22 4 6-4 10-8 12-12-6-4-12-6-18-8z"/><path d="M40 52h28v5a14 14 0 0 1-28 0z"/><path d="M68 54h3a4 4 0 0 1 0 8h-4"/><path d="M34 72c8 3 32 3 40 0M38 69h32"/><path d="M50 46c-2-2 2-4 0-6M58 46c-2-2 2-4 0-6"/>',
+'Margaret Island':'<path d="M54 58c-4-14-2-24 6-28 8 4 10 14 6 28"/><path d="M60 30v-10M56 22c2 4 6 4 8 0M52 34c4 2 12 2 16 0"/><path d="M44 58h32"/><path d="M14 50c-6-8 0-16 8-14 2-8 14-8 16 0 8-2 10 8 4 14zM26 50v14M90 46c-6-8 0-16 8-14 2-8 14-8 16 0 8-2 10 8 4 14zM102 46v18"/><path d="M4 64h112"/><path d="M4 70c10-2 20 2 30 0s20-2 30 0 20 2 30 0 14-2 22 0"/>',
+'Rudas Baths':'<path d="M20 44c0-22 80-22 80 0"/><circle cx="44" cy="30" r="1.4"/><circle cx="60" cy="26" r="1.4"/><circle cx="76" cy="30" r="1.4"/><circle cx="52" cy="36" r="1.2"/><circle cx="68" cy="36" r="1.2"/><circle cx="36" cy="38" r="1.2"/><circle cx="84" cy="38" r="1.2"/><path d="M20 44h80"/><path d="M26 44v14M42 44v14M58 44v14M62 44v14M78 44v14M94 44v14"/><path d="M28 64l12-6h40l12 6-12 6H40z"/><path d="M42 64c6 2 12-2 18 0s12 2 18 0" opacity=".6"/><path d="M8 74h104"/>',
+'Dinner in the room':'<path d="M14 54a22 18 0 0 1 44 0"/><path d="M8 54h56M12 58h48"/><circle cx="36" cy="34" r="2"/><path d="M72 10h40v40H72zM92 10v40M72 30h40"/><path d="M74 44c6-6 12-6 18 0M92 44c6-6 12-6 18 0" opacity=".6"/><circle cx="78" cy="40" r=".8"/><circle cx="86" cy="38" r=".8"/><circle cx="98" cy="38" r=".8"/><circle cx="106" cy="40" r=".8"/><path d="M90 66h20v-8h-20zM100 58v-6M96 52h8"/><path d="M4 66h112"/>'
+});
+Object.assign(SK,{
+'Piazza Maggiore':'<path d="M14 70V30h92v40"/><path d="M14 46h92" /><path d="M14 30l46-14 46 14" opacity=".35"/><path d="M50 70V54l10-12 10 12v16"/><path d="M24 70V56l5-6 5 6v14M86 70V56l5-6 5 6v14"/><path d="M14 52h92M14 58h92" opacity=".45"/><path d="M22 36v10M32 34v12M88 34v12M98 36v10" opacity=".45"/><path d="M4 74h112"/>',
+'Lamentation over Christ':'<path d="M14 66h92"/><path d="M20 60c8-4 20-6 32-6s28 2 40 4"/><circle cx="18" cy="58" r="3.5"/><path d="M30 58c6 2 14 2 20 0" opacity=".6"/><circle cx="30" cy="26" r="4"/><path d="M26 32c-4 8-4 18-2 26M34 32c4 8 4 18 2 26M26 36l-8-6M34 36l8-4"/><circle cx="56" cy="24" r="4"/><path d="M52 30c-2 8-2 18 0 26M60 30c2 8 2 18 0 26M60 34l6-8"/><circle cx="84" cy="22" r="4"/><path d="M80 28c-6 8-8 18-6 28M88 28c6 6 14 10 22 10M88 30c6 2 10 6 12 12M78 34l-8-8"/><path d="M96 30c6 4 12 4 16 2" opacity=".6"/>',
+'Anatomical Theatre':'<path d="M6 70h108"/><path d="M10 62h100M14 54h92M18 46h84"/><path d="M10 62v8M110 62v8M14 54v8M106 54v8M18 46v8M102 46v8"/><path d="M50 62h20v-6H50zM54 62v8M66 62v8"/><path d="M42 40V14h36v26"/><path d="M38 14h44M46 14l14-8 14 8"/><path d="M46 40V20M74 40V20" /><circle cx="46" cy="18" r="2"/><circle cx="74" cy="18" r="2"/><path d="M28 30h10v10H28zM82 30h10v10H82z" opacity=".5"/>',
+'The Seven Churches':'<path d="M8 70V40h30v30M38 70V36l18-12 18 12v34M74 70V44h38v26"/><path d="M8 40l15-10 15 10M74 44l19-12 19 12"/><path d="M44 36c0-10 24-10 24 0" /><path d="M56 26v-6"/><path d="M50 70V58a6 6 0 0 1 12 0v12"/><path d="M18 52h10M86 54h14" /><path d="M86 66V56h6v10"/><path d="M16 46h2M24 46h2M32 46h2" /><path d="M4 74h112"/>',
+'The Two Towers':'<path d="M44 74V10h14v64"/><path d="M42 10h18M46 10V6h10v4"/><path d="M44 30h14M44 50h14" opacity=".45"/><path d="M48 20h2M52 40h2M48 60h2"/><path d="M66 74l4-38h12l2 38"/><path d="M68 36h16" /><path d="M72 48h2M74 60h2"/><path d="M12 74V56h20v18M88 74V60h22v14"/><path d="M14 64h6M92 66h6" opacity=".5"/><path d="M4 74h112"/>',
+'The Quadrilatero':'<path d="M6 10h108"/><path d="M18 10v8M18 18c-6 0-8 6-8 14s4 18 8 18 8-10 8-18-2-14-8-14z"/><path d="M14 30h8M13 38h10" opacity=".5"/><path d="M44 10v6M38 16h12l2 30c0 4-4 6-8 6s-8-2-8-6z"/><path d="M38 28h14M38 38h14" opacity=".5"/><path d="M72 10v8M66 18c0 16 2 30 6 32 4-2 6-16 6-32z"/><path d="M96 10v6M90 16c-4 6-4 24 0 32h12c4-8 4-26 0-32z"/><path d="M92 26c4 2 8 2 10 0" opacity=".5"/><path d="M4 62h112v12H4z"/><path d="M10 68h20M90 68h20"/>',
+'Coffee|Caffè Terzi':'<path d="M6 74V30c0-12 20-12 20 0v44M94 74V30c0-12 20-12 20 0v44"/><path d="M6 26h108" opacity=".4"/><path d="M38 44h40v6a20 20 0 0 1-40 0z"/><path d="M78 46h4a5 5 0 0 1 0 10h-5"/><ellipse cx="58" cy="44" rx="20" ry="3"/><path d="M58 42c-4-3-2-6 0-6s4 3 0 6zM52 44c4-2 8-2 12 0" /><path d="M32 70c10 3 42 3 52 0M36 67h44"/>',
+'Mercato Albinelli':'<path d="M14 74V36c0-20 92-20 92 0v38"/><path d="M22 74V38c0-14 76-14 76 0v36"/><path d="M14 36c10-10 28-14 46-14s36 4 46 14" opacity=".5"/><path d="M30 24l6 10M90 24l-6 10M60 16v8"/><circle cx="60" cy="44" r="4"/><path d="M56 50c-2 8-2 16 0 24M64 50c2 8 2 16 0 24M56 54h-4v8h4M50 62c0 4 2 6 6 6"/><path d="M28 62h18v12H28zM74 62h18v12H74z"/><circle cx="33" cy="58" r="3"/><circle cx="40" cy="58" r="3"/><circle cx="80" cy="58" r="3"/><circle cx="87" cy="58" r="3"/>',
+'Piazza Grande':'<path d="M68 74V26h12v48"/><path d="M66 26h16M68 26l6-18 6 18M74 8V4"/><path d="M68 38h12M68 50h12M68 62h12" opacity=".45"/><path d="M71 30h6v4h-6zM71 42h6v4h-6zM71 54h6v4h-6z"/><path d="M8 74V44l28-14 28 14v30"/><path d="M30 74V60a6 6 0 0 1 12 0v14"/><circle cx="36" cy="46" r="4"/><path d="M12 52l4-4 4 4 4-4 4 4M44 52l4-4 4 4 4-4 4 4" opacity=".6"/><path d="M84 74V58h28v16"/><path d="M4 74h112"/>',
+'Lunch|Hosteria Giusti':'<path d="M10 8h100"/><path d="M26 8v6M20 14c-4 10-2 24 6 30 8-6 10-20 6-30z"/><path d="M60 8v4M54 12c-2 8 0 20 6 24 6-4 8-16 6-24z"/><path d="M94 8v6M88 14c-4 10-2 24 6 30 8-6 10-20 6-30z"/><path d="M8 62h104"/><ellipse cx="60" cy="58" rx="20" ry="4"/><path d="M48 56c2-2 4-2 5 0M56 54c2-2 4-2 5 0M64 56c2-2 4-2 5 0M52 58c2-2 4-2 5 0M60 58c2-2 4-2 5 0" /><path d="M16 62v12M104 62v12"/>',
+'Balsamic tasting':'<ellipse cx="18" cy="40" rx="12" ry="16"/><ellipse cx="44" cy="42" rx="10" ry="13"/><ellipse cx="66" cy="44" rx="8" ry="11"/><ellipse cx="84" cy="46" rx="7" ry="9"/><ellipse cx="100" cy="47" rx="6" ry="8"/><path d="M8 34h20M8 46h20M36 36h16M36 48h16M59 39h14M59 50h14M78 42h12M95 43h10" opacity=".5"/><path d="M4 58h112"/><path d="M40 70c10 0 30 0 40-4l2-2-4-2c-10 2-30 4-38 4z"/><circle cx="72" cy="66" r="2.4"/>',
+'Museo Enzo Ferrari':'<path d="M10 46c20-26 80-26 100-8v8H10z"/><path d="M22 40c16-14 56-14 74-4" opacity=".5"/><path d="M28 46V40M40 46V36M52 46V34M64 46V34M76 46V36M88 46V38" opacity=".4"/><path d="M24 66c2-6 10-10 18-10h24c8 0 18 4 24 10h8v4H22z"/><circle cx="38" cy="70" r="4"/><circle cx="84" cy="70" r="4"/><path d="M48 56l6-6h16l6 6"/><path d="M4 74h112" opacity=".5"/>',
+'Wines for Christmas':'<path d="M8 74V8h104v66"/><path d="M8 30h104M8 52h104"/><path d="M16 30V16l2-4v-4h2v4l2 4v14M28 30V16l2-4v-4h2v4l2 4v14M40 30V16l2-4v-4h2v4l2 4v14M76 30V16l2-4v-4h2v4l2 4v14M88 30V16l2-4v-4h2v4l2 4v14M100 30V16l2-4v-4h2v4l2 4v14"/><path d="M16 52V38l2-4v-4h2v4l2 4v14M28 52V38l2-4v-4h2v4l2 4v14M88 52V38l2-4v-4h2v4l2 4v14M100 52V38l2-4v-4h2v4l2 4v14"/><path d="M52 52V36l2-4v-6h4v6l2 4v16z"/><path d="M48 44c4-4 8-4 12 0 4-4 8-4 12 0-4 4-8 4-12 0-4 4-8 4-12 0z"/><path d="M60 44l-4 8M60 44l4 8"/>',
+'The David':'<circle cx="62" cy="12" r="5"/><path d="M58 8c2-4 8-4 10 0"/><path d="M60 17l-2 4h8l-2-4"/><path d="M52 22c-2 10-4 18-2 24M70 22c4 8 4 16 2 22"/><path d="M52 22h18"/><path d="M50 46c2 4 6 6 10 6s8-2 10-6"/><path d="M52 52c-2 8-4 14-2 20M66 52c2 6 6 12 10 20"/><path d="M50 72h6M74 72h6"/><path d="M70 24c6-6 8-12 6-16M52 24c-6 6-8 12-8 20l2 4"/><path d="M62 26c0 4 0 8 2 10" opacity=".5"/><path d="M40 76h44v-4H40z"/>',
+"Sant'Ambrogio market":'<path d="M8 74V38l52-22 52 22v36"/><path d="M8 38h104"/><path d="M20 38v36M40 38v36M80 38v36M100 38v36" opacity=".4"/><path d="M48 74V56a12 12 0 0 1 24 0v18"/><path d="M14 60h22v6H14zM84 60h22v6H84z"/><path d="M16 56c4-4 10-4 14 0-4 4-10 4-14 0zM30 56l4-3v6zM86 56c4-4 10-4 14 0-4 4-10 4-14 0zM100 56l4-3v6z"/><path d="M56 32h8v4h-8z" opacity=".6"/>',
+'Lampredotto':'<path d="M20 44c4-10 20-16 40-16s36 6 40 16"/><path d="M20 44c10 6 70 6 80 0"/><path d="M22 48c4-2 8 2 12 0s8 2 12 0 8 2 12 0 8 2 12 0 8 2 12 0 8 2 10 0"/><path d="M24 52c4 8 20 14 36 14s32-6 36-14"/><path d="M34 50c2 2 4 2 6 0M54 52c2 2 4 2 6 0M74 50c2 2 4 2 6 0" opacity=".6"/><path d="M40 36l2 2M56 32l2 2M72 34l2 2" opacity=".5"/><path d="M10 72h100"/>',
+'The Uffizi':'<path d="M6 74V20h22v54M92 74V20h22v54"/><path d="M28 74V40h64v34"/><path d="M6 20h22M92 20h22M28 40h64"/><path d="M8 74V64a4 4 0 0 1 8 0v10M18 74V64a4 4 0 0 1 8 0v10M94 74V64a4 4 0 0 1 8 0v10M104 74V64a4 4 0 0 1 8 0v10M32 74V64a4 4 0 0 1 8 0v10M44 74V64a4 4 0 0 1 8 0v10M68 74V64a4 4 0 0 1 8 0v10M80 74V64a4 4 0 0 1 8 0v10"/><path d="M10 30h4M18 30h4M10 42h4M18 42h4M98 30h4M106 30h4M98 42h4M106 42h4M36 50h4M48 50h4M68 50h4M80 50h4"/><path d="M56 40V12h8v28M54 12h12M56 12l4-6 4 6"/>',
+'Ponte Vecchio lights':'<path d="M4 46h112"/><path d="M10 46v-16h100v16"/><path d="M10 30l6-6h88l6 6"/><path d="M18 30v-4h8v4M34 30v-6h10v6M52 30v-4h8v4M68 30v-6h10v6M86 30v-4h8v4"/><path d="M20 36h4M36 36h4M56 36h4M72 36h4M90 36h4"/><path d="M14 46a18 12 0 0 1 32 0M46 46a14 12 0 0 1 28 0M74 46a18 12 0 0 1 32 0"/><path d="M14 56h32M50 58h20M76 56h30" opacity=".5"/><path d="M8 66c10-2 20 2 30 0s20-2 30 0 20 2 30 0 12-2 14 0" opacity=".5"/><path d="M20 10l1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L17 12.5l2-.5zM92 8l1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L89 10.5l2-.5z"/>',
+'Christmas Eve dinner':'<path d="M8 62h104"/><path d="M14 54c6-10 30-12 46-6 4-4 8-6 12-4l-4 6 4 6c-4 2-8 0-12-4-16 6-40 4-46-2z"/><circle cx="22" cy="52" r="1"/><path d="M30 50c2 2 2 4 0 6M38 48c2 3 2 5 0 8" opacity=".5"/><path d="M84 30h10c1 7 0 12-5 14-5-2-6-7-5-14zM89 44v14M85 60h8"/><path d="M100 30h10c1 7 0 12-5 14-5-2-6-7-5-14zM105 44v14M101 60h8"/><path d="M85 35c3 1 6 1 9 0M101 35c3 1 6 1 9 0"/><path d="M76 62V38h4v24M78 38v-4M76 30c0-3 2-5 2-5s2 2 2 5-4 3-4 0z"/>',
+'Piazzale Michelangelo':'<path d="M40 52a20 18 0 0 1 40 0"/><path d="M60 34v-4M57 30h6v-4h-6z"/><path d="M36 56V52h48v4"/><path d="M90 56V22h8v34M88 22h12"/><path d="M20 56V34h6v22M18 34h10M20 34l3-6 3 6"/><path d="M4 56h112"/><path d="M8 56v-6h8v6M100 56v-8h10v8M30 56v-4h6v4" opacity=".5"/><path d="M4 66h112M4 70h112"/><path d="M10 66v4M20 66v4M30 66v4M40 66v4M50 66v4M60 66v4M70 66v4M80 66v4M90 66v4M100 66v4M110 66v4"/>',
+'San Miniato al Monte':'<path d="M22 66V30h76v36"/><path d="M40 30l20-14 20 14"/><path d="M22 30h76" /><path d="M28 66V48a5 5 0 0 1 10 0v18M44 66V48a5 5 0 0 1 10 0v18M66 66V48a5 5 0 0 1 10 0v18M82 66V48a5 5 0 0 1 10 0v18"/><path d="M54 40h12v6H54z"/><path d="M28 34h10v8H28zM82 34h10v8H82z"/><path d="M60 20l2 4h-4z"/><path d="M14 66h92M10 70h100M6 74h108"/>',
+'Christmas lunch':'<ellipse cx="44" cy="54" rx="30" ry="9"/><path d="M28 50c4-6 10 2 14-4s10 4 14-2 8 4 10 0"/><path d="M30 54c6-2 10 2 16 0s10-2 14 0 6 0 8-1"/><path d="M36 48c2 0 4-2 6-2M50 46c2 0 4 2 6 2" opacity=".6"/><path d="M92 64V36c0-4 3-6 3-10V12h4v14c0 4 3 6 3 10v28z"/><path d="M92 44h10M92 54h10"/><path d="M106 22l2 3 3 1-2 2 1 3-3-1-2 2-1-3-3-1 3-2z"/><path d="M6 64h108"/>',
+'Sweet wine tasting':'<path d="M14 36h10c0 6 0 9-5 11-5-2-5-5-5-11zM19 47v12M15 60h8"/><path d="M34 36h10c0 6 0 9-5 11-5-2-5-5-5-11zM39 47v12M35 60h8"/><path d="M54 36h10c0 6 0 9-5 11-5-2-5-5-5-11zM59 47v12M55 60h8"/><path d="M74 36h10c0 6 0 9-5 11-5-2-5-5-5-11zM79 47v12M75 60h8"/><path d="M15 42c2 1 6 1 8 0M35 41c2 1 6 1 8 0M55 43c2 1 6 1 8 0M75 42c2 1 6 1 8 0"/><path d="M96 60V40c0-3 2-4 2-7v-9h4v9c0 3 2 4 2 7v20z"/><path d="M8 64h104"/><path d="M20 70h10l2-4H22zM36 70h10l2-4H38z"/>',
+'Anolini in brodo':'<path d="M18 40h84c0 16-18 28-42 28S18 56 18 40z"/><ellipse cx="60" cy="40" rx="42" ry="7"/><circle cx="44" cy="40" r="3"/><circle cx="54" cy="38" r="3"/><circle cx="64" cy="41" r="3"/><circle cx="74" cy="39" r="3"/><circle cx="50" cy="43" r="2.5"/><circle cx="70" cy="44" r="2.5"/><path d="M48 28c-3-3 3-5 0-9M60 26c-3-3 3-5 0-9M72 28c-3-3 3-5 0-9"/><path d="M86 30l22-22 3 3-20 22"/><path d="M10 72h100"/>',
+'Correggio|Parma Duomo':'<circle cx="60" cy="40" r="34"/><circle cx="60" cy="40" r="10"/><path d="M60 30c14 0 24 10 24 22M70 40c0 14-12 22-26 20M60 50c-14 0-22-10-22-22M50 40c0-12 10-22 24-20" opacity=".7"/><path d="M60 6c20 4 32 18 34 36M94 40c-2 18-16 32-34 34M60 74c-20-2-32-16-34-34M26 40c2-18 14-30 34-34" opacity=".4"/><circle cx="36" cy="22" r="2"/><circle cx="86" cy="26" r="2"/><circle cx="88" cy="56" r="2"/><circle cx="36" cy="60" r="2"/><circle cx="60" cy="40" r="2.5"/><path d="M58 38l-4-4M62 38l4-4"/>',
+'Supplì':'<path d="M12 50c-2-12 8-22 22-22 10 0 16 6 18 12l-4 4 4 4-4 4c-4 6-10 8-18 8-10 0-16-4-18-10z"/><path d="M108 50c2-12-8-22-22-22-10 0-16 6-18 12l4 4-4 4 4 4c4 6 10 8 18 8 10 0 16-4 18-10z"/><path d="M50 46c4-2 6 2 10 0s6 2 10 0M50 50c4 2 6-2 10 0s6-2 10 0"/><path d="M48 44c-6 2-10 6-12 10M72 44c6 2 10 6 12 10" opacity=".5"/><path d="M20 40l2 1M28 36l2 1M24 56l2 1M96 38l2 1M92 54l2 1M100 48l2 1"/><path d="M6 70h108"/>',
+'The Sistine Chapel':'<path d="M4 20C30 4 90 4 116 20"/><path d="M4 26C30 10 90 10 116 26" opacity=".5"/><path d="M20 26v12M100 26v12M40 22v10M80 22v10" opacity=".4"/><path d="M4 66c10-4 20-8 30-8s16 2 20 4"/><path d="M54 62c-2-2-6-4-10-4M46 58l4-4M50 60l5-3"/><path d="M58 60l3 .5"/><path d="M116 52c-10-4-24-4-34 0-4 2-8 5-12 7"/><path d="M70 59l-3 1M74 54c-2 2-4 4-6 5M78 55c-3 2-6 4-9 4"/><path d="M60 60h5" stroke-dasharray="1 2"/>'
+});
+function sketchKey(o){return SK[o[0]+'|'+(o[2]||'')]?o[0]+'|'+(o[2]||''):(SK[o[0]]?o[0]:null)}
+
 let sealN=0;
 function wax(t,sz=56){const id='wx'+(sealN++),n=22,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=21+((i*7)%5)*0.55+(i%3?0.4:-0.5);pts.push([24+r*Math.cos(a),24+r*Math.sin(a)])}
  let d='M'+pts[0].map(v=>v.toFixed(1));for(let i=1;i<=n;i++){const p=pts[i%n],q=pts[i-1],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;d+=`Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`}
  return`<svg class="wax" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="${id}" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#c0344f"/><stop offset=".6" stop-color="#8c1a30"/><stop offset="1" stop-color="#5e0f1f"/></radialGradient></defs><path d="${d}Z" fill="url(#${id})"/><circle cx="24" cy="24" r="14.5" fill="none" stroke="#f3c9d1" stroke-opacity=".45" stroke-width=".7"/><circle cx="24" cy="24" r="12.6" fill="none" stroke="#3d0a14" stroke-opacity=".35" stroke-width=".7"/><text x="24" y="29.5" text-anchor="middle" fill="#f6dbe1" style="font:italic 600 15px 'Bodoni Moda',Georgia,serif">${t}</text></svg>`}
 const svg=(k,cls='',sw=1.2)=>`<svg class="${cls}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.sight}</svg>`;
 // weather: [icon, high, low, line, forecast?]
-const WX={};
+const WX={'2026-12-12':['sun',14,2,'Clear sky. Terrace weather.',1],'2026-12-13':['cloud',14,1,'Soft grey light. Museum weather.',1],'2026-12-14':['pcloud',14,4,'Sun between clouds.',1],
+'2026-12-15':['sun',16,8,'Clear over the bay.',1],'2026-12-16':['sun',16,8,'Clear. Sunset at the sea.',1],'2026-12-17':['cloud',15,9,'Cloudy, mild. Good for Pompeii.',1],
+'2026-12-18':['thermo',3,-2,'Usually around 3°. Gloves.'],'2026-12-19':['thermo',3,-2,'Usually around 3°. Mulled wine weather.'],'2026-12-20':['thermo',3,-2,'Usually cold. The spa is warm.'],'2026-12-21':['thermo',3,-2,'Usually around 3°.'],
+'2026-12-22':['thermo',7,1,'Usually around 7°. Fog likes Bologna.'],'2026-12-23':['thermo',7,1,'Usually around 7°.'],'2026-12-24':['thermo',11,3,'Usually around 11°.'],'2026-12-25':['thermo',11,3,'Usually around 11°. A day indoors.'],'2026-12-26':['thermo',6,0,'Usually around 6°.']};
 // [date, short, city, stay, fixed[[title, sub, icon]], morning, afternoon, evening, phrase]; idea = [title, cat, sub, needsBooking]
 const DAYS=[
-['2026-12-12','Sat 12','rome','',[],[],[],[],['','','']],
-['2026-12-13','Sun 13','rome','',[],[],[],[],['','','']],
-['2026-12-14','Mon 14','rome','',[],[],[],[],['','','']],
-['2026-12-15','Tue 15','naples','',[],[],[],[],['','','']],
-['2026-12-16','Wed 16','naples','',[],[],[],[],['','','']],
-['2026-12-17','Thu 17','naples','',[],[],[],[],['','','']],
-['2026-12-18','Fri 18','budapest','',[],[],[],[],['','','']],
-['2026-12-19','Sat 19','budapest','',[],[],[],[],['','','']],
-['2026-12-20','Sun 20','budapest','',[],[],[],[],['','','']],
-['2026-12-21','Mon 21','budapest','',[],[],[],[],['','','']],
-['2026-12-22','Tue 22','bologna','',[],[],[],[],['','','']],
-['2026-12-23','Wed 23','modena','',[],[],[],[],['','','']],
-['2026-12-24','Thu 24','florence','',[],[],[],[],['','','']],
-['2026-12-25','Fri 25','florence','',[],[],[],[],['','','']],
-['2026-12-26','Sat 26','parma','',[],[],[],[],['','','']]
+["2026-12-12", "Sat 12", "rome", "", [], [], [], [], ["", "", ""]],
+["2026-12-13", "Sun 13", "rome", "", [], [], [], [], ["", "", ""]],
+["2026-12-14", "Mon 14", "rome", "", [], [], [], [], ["", "", ""]],
+["2026-12-15", "Tue 15", "naples", "", [], [], [], [], ["", "", ""]],
+["2026-12-16", "Wed 16", "naples", "", [], [], [], [], ["", "", ""]],
+["2026-12-17", "Thu 17", "naples", "", [], [], [], [], ["", "", ""]],
+["2026-12-18", "Fri 18", "budapest", "", [], [], [], [], ["", "", ""]],
+["2026-12-19", "Sat 19", "budapest", "", [], [], [], [], ["", "", ""]],
+["2026-12-20", "Sun 20", "budapest", "", [], [], [], [], ["", "", ""]],
+["2026-12-21", "Mon 21", "budapest", "", [], [], [], [], ["", "", ""]],
+["2026-12-22", "Tue 22", "bologna", "", [], [], [], [], ["", "", ""]],
+["2026-12-23", "Wed 23", "modena", "", [], [], [], [], ["", "", ""]],
+["2026-12-24", "Thu 24", "florence", "", [], [], [], [], ["", "", ""]],
+["2026-12-25", "Fri 25", "florence", "", [], [], [], [], ["", "", ""]],
+["2026-12-26", "Sat 26", "parma", "", [], [], [], [], ["", "", ""]]
 ];
 /* ---------- state ---------- */
 const S={tasted:{},plan:{},extra:{},moments:{},phrase:{},unlock:{}};
@@ -380,8 +596,8 @@ const RDAY={12:'2026-12-12',15:'2026-12-15',hu:'2026-12-18',8:'2026-12-22',9:'20
 const dishOpen=x=>x.extra||isOpen(RDAY[x.r]||'2026-12-12');
 let DB=null,ASSETS=null,SAMPLE=null;
 const LK='assaggi-v1';
-try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j)for(const k in S)S[k]=j[k]||{}}catch(e){}
-const saveLocal=()=>{if(DB)return;try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j)for(const k in S)if(k!=='unlock')S[k]=j[k]||{}}catch(e){}
+const saveLocal=()=>{try{const o=Object.assign({},S);delete o.unlock;localStorage.setItem(LK,JSON.stringify(o))}catch(e){}};
 async function put(col,id,data){S[col][id]=data;renderAll();if(DB){try{await DB.collection(col).doc(id).set(data)}catch(e){toast('Could not save: '+(e.code||'error'))}}else saveLocal()}
 async function del(col,id){delete S[col][id];renderAll();if(DB){try{await DB.collection(col).doc(id).delete()}catch(e){toast('Could not save')}}else saveLocal()}
 
@@ -455,7 +671,7 @@ function intro(){const s=$('isvg'),I=$('intro');
 /* ---------- tabs ---------- */
 let TAB='today';
 let HOSTAPP=false;
-const isPreview=()=>true||!Object.keys(S.unlock).length&&!(OWNER&&HOSTAPP);
+const isPreview=()=>!Object.keys(S.unlock).length&&!(OWNER&&HOSTAPP);
 function setMode(){const pv=isPreview();document.body.dataset.mode=pv?'preview':'app';
  const slot=pv?$('slotPrev'):(TAB==='taste'?$('slotTaste'):$('slotToday')),m=$('map');if(m.parentNode!==slot){slot.appendChild(m);if(G&&!$('intro'))requestAnimationFrame(()=>place())}
  if(pv)renderPreview()}
@@ -480,7 +696,7 @@ function place(){const m=$('map'),wide=fit(dayRow()[2]==='budapest'?VB_HU:VB_IT,
 /* ---------- today ---------- */
 function renderDays(){$('days').innerHTML=DAYS.map(d=>`<button class="day ${S.unlock[d[0]]?'op':'lk'}" type="button" data-d="${d[0]}" aria-pressed="${d[0]===day}" ${isOpen(d[0])?'':'aria-label="'+d[1]+', sealed"'}><b>${d[1].split(' ')[1]}</b><span>${d[1].split(' ')[0]}</span></button>`).join('');ctr($('days'))}
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;day=b.dataset.d;CF='all';selReg=cityOf()[3];renderDays();renderAll();if(G)flyToDay(false)});
-function card(o,id,on){const c=o[1];return`<button class="pc c-${c}" type="button" data-o="${id}" aria-pressed="${on}"><div class="art">${o[4]?`<img src="img/${esc(o[4])}" alt="" loading="lazy">`:svg(c,'',1.15)}</div><div class="tx"><div class="cat">${CATS[c]}</div><h4>${esc(o[0])}</h4>${o[2]?`<small>${esc(o[2])}</small>`:''}</div>${o[3]?'<span class="bk">Book ahead</span>':''}<span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></button>`}
+function card(o,id,on){const c=o[1];return`<button class="pc c-${c}" type="button" data-o="${id}" aria-pressed="${on}"><div class="art">${(k=>k?`<svg class="sk" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SK[k]}</svg>`:svg(c,'',1.15))(sketchKey(o))}</div><div class="tx"><div class="cat">${CATS[c]}</div><h4>${esc(o[0])}</h4>${o[2]?`<small>${esc(o[2])}</small>`:''}</div>${o[3]?'<span class="bk">Book ahead</span>':''}<span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></button>`}
 function host(d){if(!OWNER)return'';const o=!!S.unlock[d[0]];
  return`<div class="host"><span>${o?'Open for Patricia':'Sealed for Patricia'}</span><button type="button" id="topv">Preview</button><button type="button" id="peek" class="${PEEK?'on':''}">${PEEK?'Peeking':'Peek'}</button><button type="button" id="unl" class="${o?'':'go'}">${o?'Seal again':'Unlock this day'}</button></div>`}
 let CF='all';
@@ -521,7 +737,7 @@ $('dishes').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b
 
 /* ---------- wine ---------- */
 const STEPS=['Look','Swirl','Smell','Sip'];let openSes=null;
-function renderWine(){if(!SES.length)return;if($('ses').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+function renderWine(){if($('ses').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
  if(openSes===null){const s=SES.find(s=>s.d>=day);openSes=s?s.id:SES[SES.length-1].id}
  $('ses').innerHTML=SES.map(s=>{const n=s.g.filter(done).length,lk=!isOpen(s.d),o=!lk&&s.id===openSes;
   if(lk)return`<div class="ses lk"><button type="button" aria-disabled="true"><span class="gl">${svg('w','',1.3)}</span><span><h3>${esc(s.t)}</h3><span class="lbl">${esc(s.w)}</span></span><span class="n">Sealed</span></button></div>`;
@@ -542,10 +758,11 @@ function renderBook(){const ms=Object.entries(S.moments).map(([id,m])=>Object.as
  if(!ms.length){$('moments').innerHTML='<div class="empty">The first photo of a plate, or the first phrase on film, starts our book.</div>';return}
  const byDay={};ms.forEach(m=>(byDay[m.day]=byDay[m.day]||[]).push(m));
  $('moments').innerHTML=Object.keys(byDay).sort().reverse().map(dk=>{const r=DAYS.find(x=>x[0]===dk);return`<h3 style="margin-top:22px;font-size:24px">${r?esc(C[r[2]][2]+', '+r[1]):esc(dk)}</h3><div class="grid">`+
-  byDay[dk].map(m=>{const u=typeof m.url==='string'&&(m.url.startsWith('/_blob/')||m.url.startsWith('https://'))?m.url:'';
-   return`<div class="mo">${m.video?`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(u)}" alt="${esc(m.text)}" loading="lazy">`}<p>${esc(m.text)}</p></div>`}).join('')+'</div>'}).join('')}
+  byDay[dk].map(m=>{const u='';
+   return`<div class="mo" data-u="${esc(m.url||'')}">${m.video?`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`:`<img src="${esc(u)}" alt="${esc(m.text)}" loading="lazy">`}<p>${esc(m.text)}</p></div>`}).join('')+'</div>'}).join('')}
 
-function renderAll(){setMode();renderToday();renderTaste();renderWine();renderBook();renderMapState()}
+function hydrate(){document.querySelectorAll('.mo[data-u]').forEach(async el=>{const u=await media(el.dataset.u);const v=el.querySelector('img,video');if(v&&u&&!v.src.startsWith('blob:'))v.src=u})}
+function renderAll(){setMode();renderToday();renderTaste();renderWine();renderBook();renderMapState();hydrate()}
 
 /* ---------- sheet & toast ---------- */
 function sheet(html){$('pane').innerHTML=html;$('sheet').hidden=false}
@@ -560,11 +777,12 @@ function editPhrase(){const d=dayRow(),ph=Object.assign({it:d[8][0],say:d[8][1],
  $('preset').onclick=()=>{del('phrase',day);close()}}
 
 /* ---------- uploads ---------- */
-async function upload(blob){if(!ASSETS)return null;try{const a=await ASSETS.upload(blob);return a.url||('/_blob/'+a.id)}catch(e){toast(e.message||'Upload failed');return null}}
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('assaggi',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=ko});
+async function upload(blob){try{const db=await idb(),id='b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await new Promise((ok,ko)=>{const t=db.transaction('m','readwrite');t.objectStore('m').put(blob,id);t.oncomplete=ok;t.onerror=ko});return 'idb:'+id}catch(e){toast('Could not save on this phone');return null}}
+const URLS={};async function media(u){if(!u.startsWith('idb:'))return u;if(URLS[u])return URLS[u];try{const db=await idb(),b=await new Promise((ok,ko)=>{const r=db.transaction('m').objectStore('m').get(u.slice(4));r.onsuccess=()=>ok(r.result);r.onerror=ko});if(b)return URLS[u]=URL.createObjectURL(b)}catch(e){}return ''}
 async function moment(m){const id='m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await put('moments',id,Object.assign({at:Date.now(),day},m))}
 $('fvid').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- if(!ASSETS){toast('Saving videos needs editor access to this page');return}
- if(f.size>32*1024*1024){toast('That clip is over 32 MB. Keep it under about 15 seconds.');return}
+  if(f.size>200*1024*1024){toast('That clip is too long. Keep it short.');return}
  toast('Saving the clip…');const u=await upload(f);if(u){const d=dayRow(),ph=Object.assign({it:d[8][0]},S.phrase[day]||{});await moment({url:u,video:f.type.startsWith('video'),text:ph.it,kind:'phrase'});toast('Saved to our book')}});
 function shrink(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',.85)};im.onerror=ko;im.src=u})}
 $('snap').addEventListener('click',()=>$('fpic').click());
@@ -605,17 +823,50 @@ function onUnlocks(){const fresh=Object.keys(S.unlock).filter(d=>!seen.has(d)).s
  if(firstUnlock&&!seen.size&&fresh.length>1){fresh.slice(0,-1).forEach(d=>seen.add(d))}
  firstUnlock=false;const d=fresh[fresh.length-1];fresh.forEach(x=>seen.add(x));saveSeen();renderDays();
  if(!d||OWNER)return;const r=DAYS.find(x=>x[0]===d);if(!r)return;
+ if(d==='2026-12-12'&&!seen.has('dino')){seen.add('dino');saveSeen();dino(()=>showReveal(d,r));return}
+ showReveal(d,r)}
+function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('rv2').textContent=C[r[2]][2];$('rvn').textContent=r[1].split(' ')[1];const el=$('reveal');el.hidden=false;
  const s2=el.querySelector('.s2');s2.replaceWith(s2.cloneNode(true));
  $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false)}}
+
+/* ---------- dinosaur ---------- */
+const REX=[['m',0,62],['q',50,80,100,86],['q',125,90,138,92],['q',146,100,152,108],['q',160,116,178,116],['q',196,115,202,106],['l',202,100],['q',190,98,176,98],['l',174,96],['l',198,92],['q',196,86,178,86],['q',162,86,156,80],['q',152,72,150,66],['l',160,62],['l',164,56],['l',160,55],['l',156,59],['l',148,60],['q',142,52,134,48],['l',132,30],['l',128,12],['l',146,4],['l',148,0],['l',116,0],['l',114,8],['l',116,22],['l',110,40],['l',104,52],['q',70,58,0,62]];
+const LEG2=[['m',100,52],['l',104,30],['l',98,12],['l',116,4],['l',118,0],['l',88,0],['l',86,8],['l',88,24],['l',84,44],['l',100,52]];
+const svgPath=p=>p.map(c=>c[0]==='m'?`M${c[1]} ${116-c[2]}`:c[0]==='l'?`L${c[1]} ${116-c[2]}`:`Q${c[1]} ${116-c[2]} ${c[3]} ${116-c[4]}`).join('')+'Z';
+function dino(next){const el=$('dino');el.hidden=false;const st=$('dstage');
+ const fallback=()=>{st.innerHTML=`<svg id="dsvg" viewBox="-6 -10 214 136"><ellipse cx="110" cy="122" rx="90" ry="6" fill="#8c1a30" opacity=".9"/><path d="${svgPath(LEG2)}" fill="#e7dfd8"/><path d="${svgPath(REX)}" fill="#f4efe9" stroke="#8c1a30" stroke-width="1.2"/><circle cx="176" cy="8" r="2.2" fill="#141011"/></svg>`;st.style.display='grid'};
+ $('dgo').onclick=()=>{el.hidden=true;stop=true;next()};let stop=false;
+ const go3=()=>{try{const T=THREE,W=st.clientWidth||innerWidth,H=st.clientHeight||innerHeight*.7;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);st.appendChild(r.domElement);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,1,2000);cam.position.set(0,110,560);cam.lookAt(0,56,0);
+  const mk=p=>{const s=new T.Shape();p.forEach(c=>c[0]==='m'?s.moveTo(c[1],c[2]):c[0]==='l'?s.lineTo(c[1],c[2]):s.quadraticCurveTo(c[1],c[2],c[3],c[4]));return s};
+  const ex={depth:22,bevelEnabled:true,bevelThickness:5,bevelSize:3,bevelSegments:6,curveSegments:28};
+  const por=new T.MeshStandardMaterial({color:0xf6f1ec,roughness:.32,metalness:.04});
+  const g=new T.Group();const body=new T.Mesh(new T.ExtrudeGeometry(mk(REX),ex),por);body.position.z=-11;g.add(body);
+  const l2=new T.Mesh(new T.ExtrudeGeometry(mk(LEG2),{...ex,depth:14}),new T.MeshStandardMaterial({color:0xe9e1da,roughness:.4}));l2.position.z=-30;g.add(l2);
+  const l3=l2.clone();l3.position.z=16;g.add(l3);
+  const eye=new T.MeshStandardMaterial({color:0x141011,roughness:.2});[-1,1].forEach(sd=>{const e=new T.Mesh(new T.SphereGeometry(2.6,16,16),eye);e.position.set(176,108,sd*17);g.add(e)});
+  g.position.set(-104,0,0);const piv=new T.Group();piv.add(g);piv.position.y=8;sc.add(piv);
+  const ped=new T.Mesh(new T.CylinderGeometry(100,104,8,64),new T.MeshStandardMaterial({color:0x6e1023,roughness:.6}));ped.position.y=3;sc.add(ped);
+  sc.add(new T.HemisphereLight(0xffffff,0xd9c8c0,.85));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(120,220,260);sc.add(dl);const rim=new T.DirectionalLight(0xfff0f0,.35);rim.position.set(-200,80,-200);sc.add(rim);
+  const loop=()=>{if(stop){r.dispose();return}piv.rotation.y+=.01;r.render(sc,cam);requestAnimationFrame(loop)};loop()}catch(e){fallback()}};
+ st.style.cssText='display:grid;place-items:center;min-height:0';
+ if(window.THREE)go3();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=go3;sc.onerror=fallback;document.head.appendChild(sc)}}
 
 /* ---------- start ---------- */
 document.querySelectorAll('i[data-seal]').forEach(i=>{i.outerHTML=wax(i.dataset.seal,60)});document.querySelectorAll('i[data-ic]').forEach(i=>{i.outerHTML=svg(i.dataset.ic,'',+(i.dataset.sw||2.2))});
 go(location.hash.slice(1)||'today',1);renderDays();renderAll();
 fetch('geo.json').then(r=>r.json()).then(g=>{G=g;const lz=$('lazio');lz.innerHTML=`<path class="lz" d="${g.regs.find(r=>r.id===12).d}"/>`;try{const b=lz.firstChild.getBBox(),p=Math.max(b.width,b.height)*.08,[rx,ry]=pj(C.rome),sc=b.height*.95/46;lz.insertAdjacentHTML('beforeend',`<g transform="translate(${rx},${ry}) scale(${sc}) translate(-24,-46)">${PIN}</g>`);lz.setAttribute('viewBox',[b.x-p,b.y-p-b.height*.45,b.width+2*p,b.height*1.45+2*p].join(' '))}catch(e){}drawMap();setMode();intro()}).catch(()=>{$('intro').remove();toast('The map could not load')});
 let lw=innerWidth,rt_;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt_);rt_=setTimeout(()=>{if(G&&!$('intro'))place()},250)});
-(async()=>{if(!window.claude||!claude.use){OWNER=new URLSearchParams(location.search).has('host');renderAll();return}
+const LAND=Date.UTC(2026,11,12,11,40);const NOW=()=>{const q=new URLSearchParams(location.search).get('now');return q?Date.parse(q):Date.now()};
+async function sync(){let list=[];try{const r=await fetch('unlock.json?'+Date.now(),{cache:'no-store'});if(r.ok)list=await r.json()}catch(e){}
+ if(NOW()>=LAND&&!list.includes('2026-12-12'))list.push('2026-12-12');
+ const u={};for(const d of list){const row=DAYS.find(x=>x[0]===d);if(!row)continue;try{const r=await fetch('d/'+d+'.json?'+Date.now(),{cache:'no-store'});if(!r.ok)continue;const full=await r.json();for(let i=3;i<=8;i++)row[i]=full[i];u[d]={at:1}}catch(e){}}
+ const changed=JSON.stringify(Object.keys(u).sort())!==JSON.stringify(Object.keys(S.unlock).sort());S.unlock=u;if(changed){renderDays();renderAll();onUnlocks()}}
+sync();setInterval(sync,120000);if(NOW()<LAND)setTimeout(sync,Math.min(LAND-NOW()+1500,2147000000));
+addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+(async()=>{if(true){renderAll();return}
  const [db,as,sm,us]=await Promise.all([claude.use('db').catch(()=>null),claude.use('assets').catch(()=>null),claude.use('sample').catch(()=>null),claude.use('user').catch(()=>null)]);
  ASSETS=as;SAMPLE=sm;try{OWNER=!!(us&&await us.isOwner())}catch(e){OWNER=false}renderAll();
  if(db){DB=db;const timer=setTimeout(()=>toast('Still connecting… changes may not show yet'),10000);
