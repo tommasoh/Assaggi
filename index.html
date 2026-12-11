@@ -46,18 +46,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .host{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:8px 8px 8px 14px;border-radius:22px;background:var(--ink);color:var(--bg);font-size:13px}
 .host span{margin-right:auto}.host button{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);font-size:13px;font-weight:600}
 .host button.on{background:var(--bg);color:var(--ink)}.host button.go{background:#c9354f;border-color:#c9354f;color:#fff}
-#reveal{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px}
+#reveal{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:30px;padding:24px;overflow:hidden}
 #reveal[hidden]{display:none}
-#reveal .s2{position:relative;width:120px;height:120px}
-#reveal .s2 i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c23a54,#7a1328 70%);box-shadow:0 10px 30px rgb(140 26 48/.4)}
-#reveal .s2 i:first-child{clip-path:polygon(0 0,55% 0,45% 40%,58% 62%,42% 100%,0 100%);animation:hl 1.1s .9s cubic-bezier(.5,0,.2,1) forwards}
-#reveal .s2 i:nth-child(2){clip-path:polygon(55% 0,100% 0,100% 100%,42% 100%,58% 62%,45% 40%);animation:hr 1.1s .9s cubic-bezier(.5,0,.2,1) forwards}
-#reveal .s2 b{position:absolute;inset:0;display:grid;place-items:center;color:#f6d9df;font:italic 600 52px "Bodoni Moda",serif;z-index:2;animation:fo .4s .9s forwards}
-@keyframes hl{to{transform:translate(-60px,30px) rotate(-25deg);opacity:0}}@keyframes hr{to{transform:translate(60px,30px) rotate(25deg);opacity:0}}@keyframes fo{to{opacity:0}}
-#reveal .t1{font-size:14px;color:var(--mute);opacity:0;animation:up .6s 1.6s forwards}
-#reveal h2{font-size:56px;opacity:0;animation:up .7s 1.8s forwards}
-#reveal .t2{font:italic 500 22px "Bodoni Moda",serif;opacity:0;animation:up .6s 2.2s forwards}
-#reveal button{opacity:0;animation:up .6s 2.6s forwards;min-height:48px;padding:0 26px;border-radius:24px;background:var(--bx);color:#fff;font-weight:600}
+.env{position:relative;width:300px;height:196px;perspective:1100px;margin-top:120px;animation:envIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes envIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.env .bk{position:absolute;inset:0;border-radius:6px;background:#efe6da;box-shadow:0 30px 60px -20px rgb(60 20 25/.35),0 2px 6px rgb(0 0 0/.08)}
+.env .lt{position:absolute;left:16px;right:16px;top:12px;height:176px;border-radius:4px;background:#fffdf9;box-shadow:0 1px 3px rgb(0 0 0/.12);display:grid;place-content:center;text-align:center;gap:2px;z-index:2;animation:ltUp 1.2s 2.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ltUp{0%{opacity:0;transform:translateY(30px)}15%{opacity:1}100%{opacity:1;transform:translateY(-150px)}}
+.env .lt p{margin:0;font:12px Jost,sans-serif;letter-spacing:.04em;color:#8a7f79}.env .lt h2{font:500 44px/1 "Bodoni Moda",serif;color:#141011;margin:8px 0 4px}.env .lt i{font:italic 400 18px "Bodoni Moda",serif;color:#8c1a30}
+.env .fr{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#f6efe5,#ece2d5);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);z-index:3}
+.env .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,transparent 49.6%,rgb(0 0 0/.06) 50%,transparent 50.4%),linear-gradient(-20deg,transparent 49.6%,rgb(0 0 0/.06) 50%,transparent 50.4%)}
+.env .fl{position:absolute;left:0;right:0;top:0;height:126px;background:linear-gradient(180deg,#f3ebe0,#e6dacb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:4;animation:flap .9s 1.45s cubic-bezier(.5,0,.3,1) both,flz .9s 1.45s step-end both}
+@keyframes flap{to{transform:rotateX(180deg)}}@keyframes flz{50%{z-index:1}100%{z-index:1}}
+.env .sw{position:absolute;left:50%;top:126px;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:5}
+.env .sw .h{position:absolute;inset:0}.env .wax{filter:none}
+.env .sw .h:first-child{clip-path:polygon(0 0,52% 0,46% 22%,56% 40%,44% 58%,54% 78%,47% 100%,0 100%);animation:crL 1s 1s cubic-bezier(.55,0,.85,.4) both}
+.env .sw .h:last-child{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,54% 78%,44% 58%,56% 40%,46% 22%);animation:crR 1s 1s cubic-bezier(.55,0,.85,.4) both}
+.env .sw{animation:pulse2 .5s .45s ease-in-out both}
+@keyframes pulse2{50%{transform:scale(1.08)}}
+@keyframes crL{0%{transform:none}12%{transform:translateX(-2px) rotate(-3deg)}100%{transform:translate(-40px,260px) rotate(-38deg);opacity:0}}
+@keyframes crR{0%{transform:none}12%{transform:translateX(2px) rotate(3deg)}100%{transform:translate(46px,280px) rotate(44deg);opacity:0}}
+#reveal button{opacity:0;animation:up .6s 3.2s forwards;min-height:50px;padding:0 30px;border-radius:25px;background:var(--bx);color:#fff;font-weight:600}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -124,7 +133,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .moment{margin-top:28px}.moment h3{font-size:26px;margin-bottom:8px}
 .pc{flex:none;width:min(68vw,250px);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);position:relative;text-align:left;margin-bottom:14px}
 .pc .art{height:118px;display:grid;place-items:center;background:var(--t)}
-.pc .art svg{width:64px;height:64px;color:var(--ti)}.pc .art svg.sk{width:100%;height:100%;padding:10px 14px 8px;stroke-width:1.1;vector-effect:non-scaling-stroke}.pc .art svg.sk *{vector-effect:non-scaling-stroke}
+.pc .art svg{width:64px;height:64px;color:var(--ti)}.pc .art{position:relative}.pc .art .eng{position:absolute;inset:0;background:var(--ti);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.pc .art svg.sk{width:100%;height:100%;padding:10px 14px 8px;stroke-width:1.1;vector-effect:non-scaling-stroke}.pc .art svg.sk *{vector-effect:non-scaling-stroke}
 .pc .art .ring{width:80px;height:80px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ti) 40%,transparent);display:grid;place-items:center;background:color-mix(in srgb,var(--card) 55%,transparent)}
 .pc .tx{padding:12px 14px 14px}
 .pc .cat{font-size:12px;font-weight:600;color:var(--ti)}
@@ -272,6 +281,7 @@ body[data-tab=taste] .fab{display:flex}
   <div class="wrap" style="padding-top:16px">
     <h2 style="font-size:40px">Our book</h2>
     <div id="moments"></div>
+    <p class="lbl" style="margin-top:40px;font-size:12px">Engravings drawn from photographs on Wikimedia Commons, by their authors, under CC BY-SA and public-domain licences.</p>
   </div>
 </section>
 </main>
@@ -315,7 +325,7 @@ body[data-tab=taste] .fab{display:flex}
 @keyframes spin{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
 </style>
 <div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
-<div id="reveal" hidden role="dialog" aria-modal="true"><div class="s2"><i></i><i></i><b id="rvn"></b></div><p class="t1" id="rv1"></p><h2 id="rv2"></h2><p class="t2">is open.</p><button type="button" id="rvgo">Let's go</button></div>
+<div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="bk"></div><div class="lt"><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i></div><div class="fr"></div><div class="fl"></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
 {
@@ -558,6 +568,7 @@ Object.assign(SK,{
 'Supplì':'<path d="M12 50c-2-12 8-22 22-22 10 0 16 6 18 12l-4 4 4 4-4 4c-4 6-10 8-18 8-10 0-16-4-18-10z"/><path d="M108 50c2-12-8-22-22-22-10 0-16 6-18 12l4 4-4 4 4 4c4 6 10 8 18 8 10 0 16-4 18-10z"/><path d="M50 46c4-2 6 2 10 0s6 2 10 0M50 50c4 2 6-2 10 0s6-2 10 0"/><path d="M48 44c-6 2-10 6-12 10M72 44c6 2 10 6 12 10" opacity=".5"/><path d="M20 40l2 1M28 36l2 1M24 56l2 1M96 38l2 1M92 54l2 1M100 48l2 1"/><path d="M6 70h108"/>',
 'The Sistine Chapel':'<path d="M4 20C30 4 90 4 116 20"/><path d="M4 26C30 10 90 10 116 26" opacity=".5"/><path d="M20 26v12M100 26v12M40 22v10M80 22v10" opacity=".4"/><path d="M4 66c10-4 20-8 30-8s16 2 20 4"/><path d="M54 62c-2-2-6-4-10-4M46 58l4-4M50 60l5-3"/><path d="M58 60l3 .5"/><path d="M116 52c-10-4-24-4-34 0-4 2-8 5-12 7"/><path d="M70 59l-3 1M74 54c-2 2-4 4-6 5M78 55c-3 2-6 4-9 4"/><path d="M60 60h5" stroke-dasharray="1 2"/>'
 });
+const IMG={"Ecstasy of Saint Teresa": "ecstasy-of-saint-teresa", "Trevi Fountain": "trevi-fountain", "The Pantheon": "the-pantheon", "Gran caffè": "gran-caff", "Gelato": "gelato", "Caravaggio|San Luigi dei Francesi": "caravaggio-san-luigi-dei-francesi", "Christmas market|Piazza Navona": "christmas-market-piazza-navona", "A cocktail": "a-cocktail", "Galleria Borghese": "galleria-borghese", "The Pincio terrace": "the-pincio-terrace", "Caravaggio|Santa Maria del Popolo": "caravaggio-santa-maria-del-popolo", "Via Margutta": "via-margutta", "Via Condotti": "via-condotti", "Tiramisù": "tiramis", "Red wine tasting": "red-wine-tasting", "The Sistine Chapel": "the-sistine-chapel", "The Pietà": "the-piet", "Michelangelo's Moses": "michelangelo-s-moses", "The Colosseum at night": "the-colosseum-at-night", "Dinner": "dinner", "Santa Chiara cloister": "santa-chiara-cloister", "Sfogliatella and babà": "sfogliatella-and-bab", "The Veiled Christ": "the-veiled-christ", "Pompeii mosaics": "pompeii-mosaics", "Pignasecca market": "pignasecca-market", "Coffee at Gambrinus": "coffee-at-gambrinus", "Piazza del Plebiscito": "piazza-del-plebiscito", "Sunset at Castel dell'Ovo": "sunset-at-castel-dell-ovo", "Seafood dinner": "seafood-dinner", "Sfogliatella|Attanasio": "sfogliatella-attanasio", "Pompeii": "pompeii", "Villa of the Mysteries": "villa-of-the-mysteries", "Lunch in Pompei": "lunch-in-pompei", "Pizza|Da Michele": "pizza-da-michele", "Thermal spa": "thermal-spa", "Hungarian dinner": "hungarian-dinner", "Breakfast|Salt x Cause": "breakfast-salt-x-cause", "Buda Castle": "buda-castle", "Lunch|Hunyadi Lakásbisztró": "lunch-hunyadi-lak-sbisztr", "Fishermen's Bastion": "fishermen-s-bastion", "Shoes on the Danube": "shoes-on-the-danube", "Christmas market|St Stephen's Basilica": "christmas-market-st-stephen-s-basilica", "Breakfast|Vaj Só Bors": "breakfast-vaj-s-bors", "Vajdahunyad Castle": "vajdahunyad-castle", "Great Market Hall": "great-market-hall", "Szabó Library": "szab-library", "Christmas market|Vörösmarty Square": "christmas-market-v-r-smarty-square", "Lunch|Fecske Presszó": "lunch-fecske-pressz", "Margaret Island": "margaret-island", "Rudas Baths": "rudas-baths", "Dinner in the room": "dinner-in-the-room", "Piazza Maggiore": "piazza-maggiore", "Lamentation over Christ": "lamentation-over-christ", "Anatomical Theatre": "anatomical-theatre", "The Two Towers": "the-two-towers", "The Quadrilatero": "the-quadrilatero", "Coffee|Caffè Terzi": "coffee-caff-terzi", "Mercato Albinelli": "mercato-albinelli", "Piazza Grande": "piazza-grande", "Lunch|Hosteria Giusti": "lunch-hosteria-giusti", "Museo Enzo Ferrari": "museo-enzo-ferrari", "The David": "the-david", "Sant'Ambrogio market": "sant-ambrogio-market", "Lampredotto": "lampredotto", "The Uffizi": "the-uffizi", "Ponte Vecchio lights": "ponte-vecchio-lights", "Christmas Eve dinner": "christmas-eve-dinner", "Piazzale Michelangelo": "piazzale-michelangelo", "San Miniato al Monte": "san-miniato-al-monte", "Christmas lunch": "christmas-lunch", "Sweet wine tasting": "sweet-wine-tasting", "Anolini in brodo": "anolini-in-brodo", "Correggio|Parma Duomo": "correggio-parma-duomo"};
 function sketchKey(o){return SK[o[0]+'|'+(o[2]||'')]?o[0]+'|'+(o[2]||''):(SK[o[0]]?o[0]:null)}
 
 let sealN=0;
@@ -696,7 +707,7 @@ function place(){const m=$('map'),wide=fit(dayRow()[2]==='budapest'?VB_HU:VB_IT,
 /* ---------- today ---------- */
 function renderDays(){$('days').innerHTML=DAYS.map(d=>`<button class="day ${S.unlock[d[0]]?'op':'lk'}" type="button" data-d="${d[0]}" aria-pressed="${d[0]===day}" ${isOpen(d[0])?'':'aria-label="'+d[1]+', sealed"'}><b>${d[1].split(' ')[1]}</b><span>${d[1].split(' ')[0]}</span></button>`).join('');ctr($('days'))}
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;day=b.dataset.d;CF='all';selReg=cityOf()[3];renderDays();renderAll();if(G)flyToDay(false)});
-function card(o,id,on){const c=o[1];return`<button class="pc c-${c}" type="button" data-o="${id}" aria-pressed="${on}"><div class="art">${(k=>k?`<svg class="sk" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SK[k]}</svg>`:svg(c,'',1.15))(sketchKey(o))}</div><div class="tx"><div class="cat">${CATS[c]}</div><h4>${esc(o[0])}</h4>${o[2]?`<small>${esc(o[2])}</small>`:''}</div>${o[3]?'<span class="bk">Book ahead</span>':''}<span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></button>`}
+function card(o,id,on){const c=o[1];return`<button class="pc c-${c}" type="button" data-o="${id}" aria-pressed="${on}"><div class="art">${(k=>k&&IMG[k]?`<i class="eng" style="-webkit-mask-image:url(img/${IMG[k]}.webp);mask-image:url(img/${IMG[k]}.webp)"></i>`:k?`<svg class="sk" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SK[k]}</svg>`:svg(c,'',1.15))(sketchKey(o))}</div><div class="tx"><div class="cat">${CATS[c]}</div><h4>${esc(o[0])}</h4>${o[2]?`<small>${esc(o[2])}</small>`:''}</div>${o[3]?'<span class="bk">Book ahead</span>':''}<span class="heart"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></button>`}
 function host(d){if(!OWNER)return'';const o=!!S.unlock[d[0]];
  return`<div class="host"><span>${o?'Open for Patricia':'Sealed for Patricia'}</span><button type="button" id="topv">Preview</button><button type="button" id="peek" class="${PEEK?'on':''}">${PEEK?'Peeking':'Peek'}</button><button type="button" id="unl" class="${o?'':'go'}">${o?'Seal again':'Unlock this day'}</button></div>`}
 let CF='all';
@@ -827,30 +838,54 @@ function onUnlocks(){const fresh=Object.keys(S.unlock).filter(d=>!seen.has(d)).s
  showReveal(d,r)}
 function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
- $('rv2').textContent=C[r[2]][2];$('rvn').textContent=r[1].split(' ')[1];const el=$('reveal');el.hidden=false;
- const s2=el.querySelector('.s2');s2.replaceWith(s2.cloneNode(true));
+ $('rv2').textContent=C[r[2]][2];const el=$('reveal');const nn=r[1].split(' ')[1];$('sw1').innerHTML=wax(nn,68);$('sw2').innerHTML=wax(nn,68);const en=$('env');en.replaceWith(en.cloneNode(true));el.hidden=false;
  $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false)}}
 
 /* ---------- dinosaur ---------- */
+function buildRex(T){
+ const g=new T.Group();
+ const por=new T.MeshPhysicalMaterial({color:0xf9f5f0,roughness:.3,metalness:0,clearcoat:.55,clearcoatRoughness:.35});
+ const sweep=(pts,rad,ey=1.12,ez=.86,N=60,M=28)=>{const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(p[0],p[1],p[2]||0)),false,'catmullrom',.5);
+  const pos=[],idx=[],UP=new T.Vector3(0,1,0);
+  for(let i=0;i<=N;i++){const t=i/N,P=c.getPointAt(t),r=rad(t),tg=c.getTangentAt(t);const Z=new T.Vector3(0,0,1);const b=Z.sub(tg.clone().multiplyScalar(Z.dot(tg))).normalize();const n=new T.Vector3().crossVectors(b,tg).normalize();
+   for(let j=0;j<=M;j++){const a=j/M*Math.PI*2,cy=Math.cos(a)*r*ey,cz=Math.sin(a)*r*ez;pos.push(P.x+n.x*cy+b.x*cz,P.y+n.y*cy+b.y*cz,P.z+n.z*cy+b.z*cz)}}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*(M+1)+j,b2=a+M+1;idx.push(a,b2,a+1,b2,b2+1,a+1)}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
+  const m=new T.Mesh(geo,por);m.castShadow=true;g.add(m);return m};
+ const lerp=(p,t)=>{const n=p.length-1,x=Math.min(n-1e-6,t*n),i=Math.floor(x),f=x-i,a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(n,i+2)];return Math.max(.3,b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a))))};
+ const prof=a=>t=>lerp(a,t);
+ // body: tail tip -> neck
+ sweep([[-140,74],[-105,80],[-68,88],[-30,96],[0,100],[28,102],[48,110],[60,124],[70,138]],prof([.6,6,13,21,26,27,24,17,12]),1.15,.9);
+ // head
+ sweep([[62,138],[78,147],[96,150],[114,147],[130,140]],prof([12,17,16,12,6]),1.0,.74);
+ sweep([[70,132],[90,133],[108,133],[124,136]],prof([9,8,6,3]),.8,.72);
+ // brow ridges
+ [-1,1].forEach(s=>sweep([[88,158,s*8],[100,159,s*9],[110,156,s*8]],prof([1.2,2,1]),1,1,12,10));
+ // legs
+ [-1,1].forEach(s=>{const z=s*12;
+  sweep([[-24,94,z+s*4],[-14,74,z+s*7],[2,52,z+s*7],[-6,32,z+s*6],[-14,16,z+s*5],[-14,7,z+s*5]],prof([21,18,11,6.5,5,4]),1.0,.85);
+  sweep([[-18,6,z+s*2],[-4,3,z+s*2],[12,2,z+s*1]],prof([4.5,3.5,1.6]),.6,1.4);
+  sweep([[-16,5,z+s*5],[-2,2,z+s*9],[8,1.5,z+s*11]],prof([3,2.5,1]),.6,1.2,20,14);
+  sweep([[-16,5,z-s*1],[-4,2,z-s*4],[6,1.5,z-s*6]],prof([3,2.5,1]),.6,1.2,20,14);
+  // arms
+  sweep([[34,80,s*15],[42,70,s*17],[50,66,s*17],[54,62,s*16]],prof([4.6,3.6,2.8,1.4]),1,1,20,14);
+  // eyes
+  const e=new T.Mesh(new T.SphereGeometry(1.8,16,16),new T.MeshStandardMaterial({color:0x2a1a1c,roughness:.2}));e.position.set(102,151,s*10.5);g.add(e)});
+ return g}
 const REX=[['m',0,62],['q',50,80,100,86],['q',125,90,138,92],['q',146,100,152,108],['q',160,116,178,116],['q',196,115,202,106],['l',202,100],['q',190,98,176,98],['l',174,96],['l',198,92],['q',196,86,178,86],['q',162,86,156,80],['q',152,72,150,66],['l',160,62],['l',164,56],['l',160,55],['l',156,59],['l',148,60],['q',142,52,134,48],['l',132,30],['l',128,12],['l',146,4],['l',148,0],['l',116,0],['l',114,8],['l',116,22],['l',110,40],['l',104,52],['q',70,58,0,62]];
 const LEG2=[['m',100,52],['l',104,30],['l',98,12],['l',116,4],['l',118,0],['l',88,0],['l',86,8],['l',88,24],['l',84,44],['l',100,52]];
 const svgPath=p=>p.map(c=>c[0]==='m'?`M${c[1]} ${116-c[2]}`:c[0]==='l'?`L${c[1]} ${116-c[2]}`:`Q${c[1]} ${116-c[2]} ${c[3]} ${116-c[4]}`).join('')+'Z';
 function dino(next){const el=$('dino');el.hidden=false;const st=$('dstage');
  const fallback=()=>{st.innerHTML=`<svg id="dsvg" viewBox="-6 -10 214 136"><ellipse cx="110" cy="122" rx="90" ry="6" fill="#8c1a30" opacity=".9"/><path d="${svgPath(LEG2)}" fill="#e7dfd8"/><path d="${svgPath(REX)}" fill="#f4efe9" stroke="#8c1a30" stroke-width="1.2"/><circle cx="176" cy="8" r="2.2" fill="#141011"/></svg>`;st.style.display='grid'};
  $('dgo').onclick=()=>{el.hidden=true;stop=true;next()};let stop=false;
- const go3=()=>{try{const T=THREE,W=st.clientWidth||innerWidth,H=st.clientHeight||innerHeight*.7;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);st.appendChild(r.domElement);
-  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,W/H,1,2000);cam.position.set(0,110,560);cam.lookAt(0,56,0);
-  const mk=p=>{const s=new T.Shape();p.forEach(c=>c[0]==='m'?s.moveTo(c[1],c[2]):c[0]==='l'?s.lineTo(c[1],c[2]):s.quadraticCurveTo(c[1],c[2],c[3],c[4]));return s};
-  const ex={depth:22,bevelEnabled:true,bevelThickness:5,bevelSize:3,bevelSegments:6,curveSegments:28};
-  const por=new T.MeshStandardMaterial({color:0xf6f1ec,roughness:.32,metalness:.04});
-  const g=new T.Group();const body=new T.Mesh(new T.ExtrudeGeometry(mk(REX),ex),por);body.position.z=-11;g.add(body);
-  const l2=new T.Mesh(new T.ExtrudeGeometry(mk(LEG2),{...ex,depth:14}),new T.MeshStandardMaterial({color:0xe9e1da,roughness:.4}));l2.position.z=-30;g.add(l2);
-  const l3=l2.clone();l3.position.z=16;g.add(l3);
-  const eye=new T.MeshStandardMaterial({color:0x141011,roughness:.2});[-1,1].forEach(sd=>{const e=new T.Mesh(new T.SphereGeometry(2.6,16,16),eye);e.position.set(176,108,sd*17);g.add(e)});
-  g.position.set(-104,0,0);const piv=new T.Group();piv.add(g);piv.position.y=8;sc.add(piv);
-  const ped=new T.Mesh(new T.CylinderGeometry(100,104,8,64),new T.MeshStandardMaterial({color:0x6e1023,roughness:.6}));ped.position.y=3;sc.add(ped);
-  sc.add(new T.HemisphereLight(0xffffff,0xd9c8c0,.85));const dl=new T.DirectionalLight(0xffffff,.9);dl.position.set(120,220,260);sc.add(dl);const rim=new T.DirectionalLight(0xfff0f0,.35);rim.position.set(-200,80,-200);sc.add(rim);
-  const loop=()=>{if(stop){r.dispose();return}piv.rotation.y+=.01;r.render(sc,cam);requestAnimationFrame(loop)};loop()}catch(e){fallback()}};
+ const go3=()=>{try{const T=THREE,W=st.clientWidth||innerWidth,H=st.clientHeight||innerHeight*.7;const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(W,H);r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;st.appendChild(r.domElement);
+  const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,1,3000);const far=W/H<.8?900:760;cam.position.set(0,170,far);cam.lookAt(0,80,0);
+  const rex=buildRex(T);rex.position.x=4;const piv=new T.Group();piv.add(rex);piv.position.y=8;sc.add(piv);
+  const ped=new T.Mesh(new T.CylinderGeometry(130,134,8,96),new T.MeshStandardMaterial({color:0x2a0409,roughness:.6}));ped.position.y=4;ped.receiveShadow=true;sc.add(ped);
+  const rim=new T.Mesh(new T.TorusGeometry(132,1.2,12,120),new T.MeshStandardMaterial({color:0xc8a35a,metalness:.8,roughness:.3}));rim.rotation.x=Math.PI/2;rim.position.y=8;sc.add(rim);
+  sc.add(new T.HemisphereLight(0xffffff,0xd8c8be,.45));const key=new T.DirectionalLight(0xffffff,1.5);key.position.set(220,420,300);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-220,right:220,top:220,bottom:-220});sc.add(key);
+  const fill=new T.DirectionalLight(0xfff4ee,.35);fill.position.set(-300,150,-100);sc.add(fill);
+  let t0=performance.now();const loop=now=>{if(stop){r.dispose();return}const k=Math.min(1,(now-t0)/1400);piv.rotation.y=-1.2+(now-t0)*.00045;piv.position.y=8+(1-k)*(1-k)*60;piv.scale.setScalar(.85+.15*(1-(1-k)*(1-k)));r.render(sc,cam);requestAnimationFrame(loop)};requestAnimationFrame(loop)}catch(e){fallback()}};
  st.style.cssText='display:grid;place-items:center;min-height:0';
  if(window.THREE)go3();else{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=go3;sc.onerror=fallback;document.head.appendChild(sc)}}
 
