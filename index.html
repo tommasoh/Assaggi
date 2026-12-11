@@ -830,11 +830,11 @@ function confirmDish(blob,prev,g){const all=allDish();let known=g&&g.id?all.find
 let seen;try{seen=new Set(JSON.parse(localStorage.getItem('assaggi-seen')||'[]'))}catch(e){seen=new Set()}
 const saveSeen=()=>{try{localStorage.setItem('assaggi-seen',JSON.stringify([...seen]))}catch(e){}};
 let firstUnlock=true;
-function onUnlocks(){const fresh=Object.keys(S.unlock).filter(d=>!seen.has(d)).sort();
+function onUnlocks(){if(new URLSearchParams(location.search).has('now'))['2026-12-12','dino'].forEach(x=>seen.delete(x));const fresh=Object.keys(S.unlock).filter(d=>!seen.has(d)).sort();
  if(firstUnlock&&!seen.size&&fresh.length>1){fresh.slice(0,-1).forEach(d=>seen.add(d))}
  firstUnlock=false;const d=fresh[fresh.length-1];fresh.forEach(x=>seen.add(x));saveSeen();renderDays();
  if(!d||OWNER)return;const r=DAYS.find(x=>x[0]===d);if(!r)return;
- if(d==='2026-12-12'&&!seen.has('dino')){seen.add('dino');saveSeen();dino(()=>showReveal(d,r));return}
+ if(d==='2026-12-12'&&(!seen.has('dino')||new URLSearchParams(location.search).has('now'))){seen.add('dino');saveSeen();dino(()=>showReveal(d,r));return}
  showReveal(d,r)}
 function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
