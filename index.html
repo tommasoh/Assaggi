@@ -48,6 +48,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .host button.on{background:var(--bg);color:var(--ink)}.host button.go{background:#c9354f;border-color:#c9354f;color:#fff}
 #reveal{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:30px;padding:24px;overflow:hidden}
 #reveal[hidden]{display:none}
+#tut{position:fixed;inset:0;z-index:65;background:rgba(18,16,19,.55);display:grid;align-items:end;justify-items:center;padding:16px 16px max(16px,env(safe-area-inset-bottom))}
+#tut[hidden]{display:none}
+#tut .card{width:100%;max-width:440px;background:var(--bg);border-radius:28px;padding:26px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:up .5s both}
+#tut .k{font:600 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bx);margin:0}
+#tut h3{font:italic 500 30px/1.1 "Bodoni Moda",serif;margin:8px 0 12px}
+#tut p.t{font-size:16px;line-height:1.5;margin:0 0 20px;color:var(--ink,#141011)}
+#tut .ft{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#tut .dots{display:flex;gap:6px}#tut .dots i{width:7px;height:7px;border-radius:50%;background:#d9cfc7}#tut .dots i.on{background:var(--bx)}
+#tut button.nx{min-height:46px;padding:0 26px;border-radius:23px;background:var(--bx);color:#fff;font-weight:600}
+#tut button.sk{background:none;color:var(--mute);font-size:14px;padding:8px}
+.phrase .why{background:none;color:#f2cfd5;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
 .env{position:relative;width:300px;height:196px;perspective:1100px;margin-top:120px;animation:envIn .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes envIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 .env .bk{position:absolute;inset:0;border-radius:6px;background:#efe6da;box-shadow:0 30px 60px -20px rgb(60 20 25/.35),0 2px 6px rgb(0 0 0/.08)}
@@ -341,6 +352,7 @@ body[data-tab=taste] .fab{display:flex}
 @keyframes spin{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
 </style>
 <div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
+<div id="tut" hidden role="dialog" aria-modal="true"><div class="card" id="tutc"></div></div>
 <div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="bk"></div><div class="lt"><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i></div><div class="fr"></div><div class="fl"></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
@@ -739,7 +751,7 @@ function renderToday(){const d=dayRow(),dt=new Date(d[0]+'T12:00'),P=d[8],ph=Obj
  const filt=cats.length>1?`<div class="filt" id="filt"><button class="fc" type="button" data-c="all" aria-pressed="${CF==='all'}">Everything</button>${cats.map(c=>`<button class="fc" type="button" data-c="${c}" aria-pressed="${CF===c}">${svg(c,'',2)}${CATS[c]}</button>`).join('')}</div>`:'';
  const vis=mom.map(m=>[m[0],m[1],m[2].map((o,i)=>[o,i]).filter(([o])=>CF==='all'||o[1]===CF)]).filter(m=>m[2].length);
  $('today').innerHTML=wxh+`<div class="phrase ${fr?'fresh':''}"><p class="lbl">Say it today</p><p class="it">${esc(ph.it)}</p><div class="say">${esc(ph.say)}</div><div class="say">${esc(ph.en)}</div>
- <div class="row"><button class="pill" type="button" id="film">${svg("film","",2.6)}Film it</button>${OWNER?'<button class="ghost" type="button" id="edph">Change</button>':''}</div></div>
+ <div class="row"><button class="pill" type="button" id="film">${svg("film","",2.6)}Film it</button><button class="why" type="button" id="why">Why?</button>${OWNER?'<button class="ghost" type="button" id="edph">Change</button>':''}</div></div>
  ${d[4].length?`<div class="tickets">${d[4].map(f=>`<div class="ticket">${svg(f[2],"",1.8)}<span>${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:''}</span></div>`).join('')}</div>`:''}
  ${CATALOG[d[2]]?catMoments(d):filt+vis.map(s=>`<div class="moment"><h3>${s[1]}</h3><div class="rail">${s[2].map(([o,i])=>card(o,s[0]+i,on.includes(s[0]+i))).join('')}</div></div>`).join('')}`;
  if(fr){document.querySelectorAll('#today .pc').forEach((c,i)=>{c.classList.add('fresh');c.style.animationDelay=(0.15+i*0.08)+'s'});FRESH=''}}
@@ -749,6 +761,7 @@ $('today').addEventListener('click',e=>{if(e.target.closest('#openx')){openExplo
  if(o){const cur=((S.plan[day]||{}).on||[]).slice(),id=o.dataset.o,i=cur.indexOf(id);i<0?cur.push(id):cur.splice(i,1);put('plan',day,{on:cur});return}
  if(e.target.closest('#film'))$('fvid').click();
  if(e.target.closest('#peek')){PEEK=!PEEK;renderAll();renderDays();return}
+ if(e.target.closest('#why'))tutorial(1,true);
  if(e.target.closest('#edph'))editPhrase()});
 
 /* ---------- explore (city catalog) ---------- */
@@ -868,7 +881,7 @@ function confirmDish(blob,prev,g){const all=allDish();let known=g&&g.id?all.find
 let seen;try{seen=new Set(JSON.parse(localStorage.getItem('assaggi-seen')||'[]'))}catch(e){seen=new Set()}
 const saveSeen=()=>{try{localStorage.setItem('assaggi-seen',JSON.stringify([...seen]))}catch(e){}};
 let firstUnlock=true;
-function onUnlocks(){if(new URLSearchParams(location.search).has('now'))['2026-12-12','dino'].forEach(x=>seen.delete(x));const fresh=Object.keys(S.unlock).filter(d=>!seen.has(d)).sort();
+function onUnlocks(){if(new URLSearchParams(location.search).has('now'))['2026-12-12','dino','tut'].forEach(x=>seen.delete(x));const fresh=Object.keys(S.unlock).filter(d=>!seen.has(d)).sort();
  if(firstUnlock&&!seen.size&&fresh.length>1){fresh.slice(0,-1).forEach(d=>seen.add(d))}
  firstUnlock=false;const d=fresh[fresh.length-1];fresh.forEach(x=>seen.add(x));saveSeen();renderDays();
  if(!d||OWNER)return;const r=DAYS.find(x=>x[0]===d);if(!r)return;
@@ -877,8 +890,20 @@ function onUnlocks(){if(new URLSearchParams(location.search).has('now'))['2026-1
 function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('rv2').textContent=C[r[2]][2];const el=$('reveal');const nn=r[1].split(' ')[1];$('sw1').innerHTML=wax(nn,68);$('sw2').innerHTML=wax(nn,68);const en=$('env');en.replaceWith(en.cloneNode(true));el.hidden=false;
- $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false)}}
+ $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false);if(!OWNER&&!seen.has('tut'))setTimeout(()=>tutorial(0),900)}}
 
+
+/* ---------- first-time tutorial ---------- */
+const TUT=[
+ ['Before we start','A page, not a task','This is the other half of our notebook, the one we carry with us. Nothing in here needs to be done. Open it when you feel like it, close it when you don\'t.'],
+ ['Say it today','Why the Italian phrase?','Every morning there\'s one Italian phrase. It isn\'t homework or a lesson: it\'s something to try once, on a barista, a waiter, or on me. If it comes out wrong, even better.'],
+ ['Film it, if you want','Our little film','Tap Film it and keep a few seconds of you saying it. By the end of the trip we\'ll have your Italian, day by day, next to the plates and places in our notebook.']];
+function tutorial(i=0,one=false){const el=$('tut'),c=$('tutc');const n=one?1:TUT.length;
+ const draw=()=>{const t=TUT[i];c.style.animation='none';void c.offsetWidth;c.style.animation='';
+  c.innerHTML=`<p class="k">${t[0]}</p><h3>${t[1]}</h3><p class="t">${t[2]}</p><div class="ft"><div class="dots">${one?'':TUT.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div>${!one&&i<n-1?'<button type="button" class="sk" id="tsk">Skip</button>':''}<button type="button" class="nx" id="tnx">${one||i===n-1?'Got it':'Next'}</button></div></div>`;
+  $('tnx').onclick=()=>{if(!one&&i<n-1){i++;draw()}else end()};const sk=$('tsk');if(sk)sk.onclick=end};
+ const end=()=>{el.hidden=true;seen.add('tut');saveSeen()};
+ el.onclick=e=>{if(e.target===el)end()};el.hidden=false;draw()}
 /* ---------- dinosaur ---------- */
 function buildRex(T){
  const g=new T.Group();
