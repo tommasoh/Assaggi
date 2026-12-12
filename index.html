@@ -82,6 +82,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .env .fli{position:absolute;inset:0;clip-path:polygon(4% 0,96% 0,50% 92%);background:repeating-linear-gradient(45deg,rgb(201 163 90/.55) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgb(201 163 90/.55) 0 1px,transparent 1px 9px),radial-gradient(circle at 50% 0,#9e2238,#6e1326);opacity:0;animation:fli .9s 1.45s step-end both}
 @keyframes fli{50%{opacity:1}100%{opacity:1}}
 .env .bk::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 .5px rgb(90 60 40/.18)}
+
+.env .stamp{position:absolute;left:18px;bottom:16px;width:46px;height:56px;transform:rotate(-3deg);filter:drop-shadow(0 1px 1.5px rgb(60 30 20/.25))}
+.env .pm{position:absolute;left:36px;bottom:20px;width:124px;height:72px;color:rgb(50 35 40/.5);transform:rotate(-9deg);mix-blend-mode:multiply}
+.env .fr .to{right:22px!important;bottom:16px!important}
+.env .gum{position:absolute;inset:0;width:100%;height:100%}
+.env .lt .art{position:absolute;inset:14px;opacity:.07;background:#8c1a30;-webkit-mask:url(img/trevi-fountain.webp) center/cover;mask:url(img/trevi-fountain.webp) center/cover;pointer-events:none}
+.env .lt>*{position:relative}
+.env .lt .rule{position:absolute}
+.env .sw{filter:drop-shadow(0 3px 3px rgb(80 10 20/.35)) drop-shadow(0 1px 0 rgb(255 255 255/.25))}
+.env .bk::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,transparent 49.7%,rgb(90 60 40/.06) 50%,transparent 50.3%)}
 @keyframes flap{to{transform:rotateX(180deg)}}@keyframes flz{50%{z-index:1}100%{z-index:1}}
 .env .sw{position:absolute;left:50%;top:126px;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:5}
 .env .sw .h{position:absolute;inset:0}.env .wax{filter:none}
@@ -367,7 +377,7 @@ body[data-tab=taste] .fab{display:flex}
 </style>
 <div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
 <div id="tour" hidden role="dialog" aria-modal="true"><div class="vl" id="veil"></div><div id="tring"></div><div id="tbub"></div></div>
-<div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="shd"></div><div class="bk"><div class="ln"></div></div><div class="lt"><div class="mono">A</div><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i><div class="rule"></div></div><div class="fr"><span class="to">per te</span></div><div class="fl"><div class="fli"></div></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
+<div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="shd"></div><div class="bk"><div class="ln"></div></div><div class="lt"><div class="art"></div><div class="mono">A</div><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i><div class="rule"></div></div><div class="fr"><svg class='stamp' viewBox='0 0 46 56'><defs><mask id='perf'><rect width='46' height='56' fill='#fff'/><g fill='#000'><circle cx='3' cy='0' r='2.4'/><circle cx='3' cy='56' r='2.4'/><circle cx='9' cy='0' r='2.4'/><circle cx='9' cy='56' r='2.4'/><circle cx='15' cy='0' r='2.4'/><circle cx='15' cy='56' r='2.4'/><circle cx='21' cy='0' r='2.4'/><circle cx='21' cy='56' r='2.4'/><circle cx='27' cy='0' r='2.4'/><circle cx='27' cy='56' r='2.4'/><circle cx='33' cy='0' r='2.4'/><circle cx='33' cy='56' r='2.4'/><circle cx='39' cy='0' r='2.4'/><circle cx='39' cy='56' r='2.4'/><circle cx='45' cy='0' r='2.4'/><circle cx='45' cy='56' r='2.4'/><circle cx='0' cy='3' r='2.4'/><circle cx='46' cy='3' r='2.4'/><circle cx='0' cy='9' r='2.4'/><circle cx='46' cy='9' r='2.4'/><circle cx='0' cy='15' r='2.4'/><circle cx='46' cy='15' r='2.4'/><circle cx='0' cy='21' r='2.4'/><circle cx='46' cy='21' r='2.4'/><circle cx='0' cy='27' r='2.4'/><circle cx='46' cy='27' r='2.4'/><circle cx='0' cy='33' r='2.4'/><circle cx='46' cy='33' r='2.4'/><circle cx='0' cy='39' r='2.4'/><circle cx='46' cy='39' r='2.4'/><circle cx='0' cy='45' r='2.4'/><circle cx='46' cy='45' r='2.4'/><circle cx='0' cy='51' r='2.4'/><circle cx='46' cy='51' r='2.4'/></g></mask></defs><rect width='46' height='56' fill='#fffdf8' mask='url(#perf)'/><rect x='5' y='5' width='36' height='46' fill='#8c1a30'/><image href='img/the-colosseum-at-night.webp' x='6' y='7' width='34' height='32' preserveAspectRatio='xMidYMid slice' style='filter:invert(1) sepia(1) saturate(.6) brightness(1.1)'/><text x='23.0' y='44' text-anchor='middle' font-family='Jost,sans-serif' font-weight='600' font-size='5.6' letter-spacing='.8' fill='#f3dfc6'>ITALIA</text><text x='23.0' y='49.5' text-anchor='middle' font-family='Bodoni Moda,serif' font-style='italic' font-weight='600' font-size='5.6' fill='#c9a35a'>€ 1,30</text></svg><svg class='pm' viewBox='0 0 120 70'><defs><path id='pmc' d='M9.5 35a20.5 20.5 0 1 1 41 0a20.5 20.5 0 1 1 -41 0'/></defs><circle cx='30' cy='35' r='26' fill='none' stroke='currentColor' stroke-width='1.6'/><circle cx='30' cy='35' r='15.5' fill='none' stroke='currentColor' stroke-width='.8'/><text font-size='7.2' letter-spacing='1.2' fill='currentColor' font-family='Jost,sans-serif' font-weight='600'><textPath href='#pmc' startOffset='0'>ROMA · CENTRO · 00186 · ROMA ·</textPath></text><text x='30' y='34' text-anchor='middle' font-size='7' fill='currentColor' font-family='Jost,sans-serif' font-weight='600'>12 DIC</text><text x='30' y='41.5' text-anchor='middle' font-size='6' fill='currentColor' font-family='Jost,sans-serif'>2026</text><path d='M58 22q8-5 16 0t16 0t16 0t14 0M58 31q8-5 16 0t16 0t16 0t14 0M58 40q8-5 16 0t16 0t16 0t14 0M58 49q8-5 16 0t16 0t16 0t14 0' fill='none' stroke='currentColor' stroke-width='1.3'/></svg><span class="to">per te</span></div><div class="fl"><svg class="gum" viewBox="0 0 300 126" preserveAspectRatio="none"><polyline points="3,0 150,121 297,0" fill="none" stroke="rgba(140,105,70,.18)" stroke-width="7"/><polyline points="1,0 150,124 299,0" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/></svg><div class="fli"></div></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
 {
@@ -822,7 +832,7 @@ $('today').addEventListener('click',e=>{if(e.target.closest('#openx')){openExplo
  if(o){const cur=((S.plan[day]||{}).on||[]).slice(),id=o.dataset.o,i=cur.indexOf(id);i<0?cur.push(id):cur.splice(i,1);put('plan',day,{on:cur});return}
  if(e.target.closest('#film'))$('fvid').click();
  if(e.target.closest('#peek')){PEEK=!PEEK;renderAll();renderDays();return}
- if(e.target.closest('#why'))tour(1,2);
+ if(e.target.closest('#why'))tour(1,1);
  if(e.target.closest('#edph'))editPhrase()});
 
 /* ---------- explore (city catalog) ---------- */
@@ -957,8 +967,7 @@ function showReveal(d,r){
 /* ---------- guided tour ---------- */
 const TOUR=[
  ['today','#days','One page a day.','A new one opens every morning.'],
- ['today','.phrase','One Italian phrase.','Say it once, to anyone. Not homework.'],
- ['today','#film','Film it, if you like.','It goes into our book.'],
+ ['today','.phrase','One Italian phrase a day.','Say it once, to anyone. Not homework. Film it, and day by day you\'ll hear your Italian grow. The best moments stay in our book.'],
  ['today','#openx','Choose together.','Ideas for the day, nothing fixed.'],
  ['taste','#slotTaste','Every dish colours Italy.','Region by region.'],
  ['taste','#snap','Snap a plate.','That\'s how a dish counts.'],
