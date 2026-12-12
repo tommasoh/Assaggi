@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Assaggi">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Cpath d=%22M24 46C24 46 9 30.5 9 19a15 15 0 0 1 30 0c0 11.5-15 27-15 27z%22 fill=%22%238c1a30%22/%3E%3Ccircle cx=%2224%22 cy=%2219%22 r=%2210%22 fill=%22white%22/%3E%3Cellipse cx=%2224%22 cy=%2219.3%22 rx=%227%22 ry=%225.5%22 fill=%22%23f6dce1%22 stroke=%22%238c1a30%22 stroke-width=%221.5%22/%3E%3C/svg%3E">
 <meta name="x-search" content="A private travel companion for a December trip through Italy and Budapest. Each day shows the city on a map, a phrase to learn and postcards of ideas to pick from; a map of Italy fills in region by region as dishes and wines are tasted, with guided wine evenings and a diary of photos. Warm travertine and bordeaux, like a trattoria placemat.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap">
 <style>
 /* VOICE: a holiday, not a checklist: few words, big pictures, room to breathe.
    IDEA: a trattoria placemat map plus a stack of postcards for each day.
@@ -49,7 +49,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 #reveal{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:30px;padding:24px;overflow:hidden}
 #reveal[hidden]{display:none}
 #tour{position:fixed;inset:0;z-index:65}
-#tour[hidden]{display:none}
+#tour[hidden]{display:none}#tour{opacity:0;transition:opacity .9s ease}#tour.on{opacity:1}#tour #tbub{transform:translateY(14px);transition:top .4s cubic-bezier(.3,.7,.2,1),transform .7s .35s cubic-bezier(.2,.8,.2,1)}#tour.on #tbub{transform:none}
 #tring{position:fixed;border-radius:20px;box-shadow:0 0 0 2px var(--bx),0 8px 30px rgba(140,26,48,.18);transition:all .4s cubic-bezier(.3,.7,.2,1);pointer-events:none}#tour .vl{position:fixed;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:rgba(247,241,233,.72);backdrop-filter:blur(6px) saturate(.8);-webkit-backdrop-filter:blur(6px) saturate(.8);transition:all .4s cubic-bezier(.3,.7,.2,1)}
 #tbub{position:fixed;left:16px;right:16px;margin:0 auto;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px 14px;box-shadow:0 16px 40px rgba(60,30,20,.16);transition:top .4s cubic-bezier(.3,.7,.2,1)}
 #tbub p{font:italic 600 24px/1.2 "Bodoni Moda",serif;margin:0 0 4px;color:#141011}
@@ -68,6 +68,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .env .fr{position:absolute;inset:0;border-radius:6px;background:linear-gradient(160deg,#f6efe5,#ece2d5);clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);z-index:3}
 .env .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,transparent 49.6%,rgb(0 0 0/.06) 50%,transparent 50.4%),linear-gradient(-20deg,transparent 49.6%,rgb(0 0 0/.06) 50%,transparent 50.4%)}
 .env .fl{position:absolute;left:0;right:0;top:0;height:126px;background:linear-gradient(180deg,#f3ebe0,#e6dacb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:4;animation:flap .9s 1.45s cubic-bezier(.5,0,.3,1) both,flz .9s 1.45s step-end both}
+
+.env .shd{position:absolute;left:8%;right:8%;bottom:-18px;height:24px;border-radius:50%;background:radial-gradient(closest-side,rgb(60 20 25/.28),transparent);filter:blur(4px)}
+.env .bk,.env .fr,.env .fl,.env .lt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.env .bk{background-color:#eee3d4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#efe5d8,#e6d9c8)}
+.env .ln{position:absolute;left:7px;right:7px;top:6px;height:118px;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,rgb(201 163 90/.55) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgb(201 163 90/.55) 0 1px,transparent 1px 9px),radial-gradient(circle at 50% 0,#9e2238,#6e1326);opacity:.95}
+.env .lt{background-color:#fffdf9;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");border:1px solid rgb(140 26 48/.08)}
+.env .lt .rule{position:absolute;inset:7px;border:.5px solid rgb(201 163 90/.7);outline:.5px solid rgb(201 163 90/.45);outline-offset:-4px;border-radius:2px;pointer-events:none}
+.env .lt .mono{width:26px;height:26px;margin:0 auto 6px;border-radius:50%;border:1px solid #c9a35a;color:#8c1a30;font:italic 500 14px/24px "Bodoni Moda",serif}
+.env .fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#f7f0e6,#ebdfcf)!important;box-shadow:inset 0 -1px 0 rgb(0 0 0/.05)}
+.env .fr .to{position:absolute;right:26px;bottom:18px;font:32px/1 "Pinyon Script",cursive;color:#5a3d34;opacity:.85;transform:rotate(-4deg)}
+.env .fl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f5ede2,#e4d7c6)!important;filter:drop-shadow(0 2px 2px rgb(60 30 20/.12))}
+.env .fli{position:absolute;inset:0;clip-path:polygon(4% 0,96% 0,50% 92%);background:repeating-linear-gradient(45deg,rgb(201 163 90/.55) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgb(201 163 90/.55) 0 1px,transparent 1px 9px),radial-gradient(circle at 50% 0,#9e2238,#6e1326);opacity:0;animation:fli .9s 1.45s step-end both}
+@keyframes fli{50%{opacity:1}100%{opacity:1}}
+.env .bk::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 .5px rgb(90 60 40/.18)}
 @keyframes flap{to{transform:rotateX(180deg)}}@keyframes flz{50%{z-index:1}100%{z-index:1}}
 .env .sw{position:absolute;left:50%;top:126px;width:68px;height:68px;margin:-34px 0 0 -34px;z-index:5}
 .env .sw .h{position:absolute;inset:0}.env .wax{filter:none}
@@ -353,7 +367,7 @@ body[data-tab=taste] .fab{display:flex}
 </style>
 <div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
 <div id="tour" hidden role="dialog" aria-modal="true"><div class="vl" id="veil"></div><div id="tring"></div><div id="tbub"></div></div>
-<div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="bk"></div><div class="lt"><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i></div><div class="fr"></div><div class="fl"></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
+<div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="shd"></div><div class="bk"><div class="ln"></div></div><div class="lt"><div class="mono">A</div><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i><div class="rule"></div></div><div class="fr"><span class="to">per te</span></div><div class="fl"><div class="fli"></div></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
 {
@@ -937,7 +951,7 @@ function onUnlocks(){if(new URLSearchParams(location.search).has('now'))['2026-1
 function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('rv2').textContent=C[r[2]][2];const el=$('reveal');const nn=r[1].split(' ')[1];$('sw1').innerHTML=wax(nn,68);$('sw2').innerHTML=wax(nn,68);const en=$('env');en.replaceWith(en.cloneNode(true));el.hidden=false;
- $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false);if(!OWNER&&!seen.has('tut'))setTimeout(()=>tour(0),900)}}
+ $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false);if(!OWNER&&!seen.has('tut'))setTimeout(()=>tour(0),2600)}}
 
 
 /* ---------- guided tour ---------- */
@@ -951,14 +965,14 @@ const TOUR=[
  ['wine','#ses','Wine evenings.','Four glasses, slowly.'],
  ['book','#moments','Our book.','The other half of our paper notebook.']];
 function tour(i=0,last=TOUR.length-1){const el=$('tour'),ring=$('tring'),bub=$('tbub'),first=i;
- const end=()=>{el.hidden=true;seen.add('tut');saveSeen();go('today');scrollTo(0,0)};
+ const end=()=>{el.classList.remove('on');seen.add('tut');saveSeen();setTimeout(()=>{el.hidden=true;go('today');scrollTo({top:0,behavior:'smooth'})},650)};
  const show=()=>{const t=TOUR[i];go(t[0],1);requestAnimationFrame(()=>{const tg=document.querySelector(t[1]);if(!tg){if(i<last){i++;show()}else end();return}
-  tg.scrollIntoView({block:'center',behavior:'instant'});setTimeout(()=>{const r=tg.getBoundingClientRect(),pd=8,H=innerHeight;
+  tg.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{const r=tg.getBoundingClientRect(),pd=8,H=innerHeight;
    Object.assign(ring.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+2*pd+'px',height:Math.min(r.height+2*pd,H*.55)+'px'});const L=Math.max(0,r.left-pd),T=Math.max(0,r.top-pd),R=Math.min(innerWidth,r.right+pd),B=Math.min(H,r.top-pd+Math.min(r.height+2*pd,H*.55));const VW=innerWidth,rx=20,hp=`M0 0H${VW}V${H}H0Z M${L+rx} ${T}H${R-rx}A${rx} ${rx} 0 0 1 ${R} ${T+rx}V${B-rx}A${rx} ${rx} 0 0 1 ${R-rx} ${B}H${L+rx}A${rx} ${rx} 0 0 1 ${L} ${B-rx}V${T+rx}A${rx} ${rx} 0 0 1 ${L+rx} ${T}Z`,mk=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${VW}' height='${H}' viewBox='0 0 ${VW} ${H}'><path fill-rule='evenodd' d='${hp}'/></svg>`)}")`;const vl=$('veil');vl.style.webkitMaskImage=mk;vl.style.maskImage=mk;
    bub.innerHTML=`<p>${t[2]}</p><small>${t[3]}</small><div class="ft"><div class="dt">${last>first?TOUR.slice(first,last+1).map((_,j)=>`<i class="${j+first===i?'on':''}"></i>`).join(''):''}</div><div>${i<last?'<button type="button" class="sk" id="tsk">Skip</button>':''}<button type="button" class="nx" id="tnx">${i<last?'Next':'Got it'}</button></div></div>`;
    const below=r.top+r.height/2<H*.5;bub.style.top=(below?Math.min(r.bottom+pd+14,H-bub.offsetHeight-16):Math.max(16,r.top-pd-14-bub.offsetHeight))+'px';
-   $('tnx').onclick=()=>{if(i<last){i++;show()}else end()};const sk=$('tsk');if(sk)sk.onclick=end},260)})};
- el.hidden=false;show()}
+   $('tnx').onclick=()=>{if(i<last){i++;show()}else end()};const sk=$('tsk');if(sk)sk.onclick=end},560)})};
+ el.classList.remove('on');el.hidden=false;show();setTimeout(()=>el.classList.add('on'),420)}
 /* ---------- dinosaur ---------- */
 function buildRex(T){
  const g=new T.Group();
