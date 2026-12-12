@@ -50,8 +50,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 #reveal[hidden]{display:none}
 #tour{position:fixed;inset:0;z-index:65}
 #tour[hidden]{display:none}
-#tring{position:fixed;border-radius:20px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(18,16,19,.66);transition:all .4s cubic-bezier(.3,.7,.2,1);pointer-events:none}
-#tbub{position:fixed;left:16px;right:16px;margin:0 auto;max-width:360px;background:var(--bg);border-radius:22px;padding:18px 20px 14px;box-shadow:0 16px 50px rgba(0,0,0,.3);transition:top .4s cubic-bezier(.3,.7,.2,1)}
+#tring{position:fixed;border-radius:20px;box-shadow:0 0 0 2px var(--bx),0 8px 30px rgba(140,26,48,.18);transition:all .4s cubic-bezier(.3,.7,.2,1);pointer-events:none}#tour .vl{position:fixed;background:rgba(247,241,233,.72);backdrop-filter:blur(6px) saturate(.8);-webkit-backdrop-filter:blur(6px) saturate(.8);transition:all .4s cubic-bezier(.3,.7,.2,1)}
+#tbub{position:fixed;left:16px;right:16px;margin:0 auto;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px 14px;box-shadow:0 16px 40px rgba(60,30,20,.16);transition:top .4s cubic-bezier(.3,.7,.2,1)}
 #tbub p{font:italic 500 23px/1.2 "Bodoni Moda",serif;margin:0 0 4px}
 #tbub small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
 #tbub .ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
@@ -352,7 +352,7 @@ body[data-tab=taste] .fab{display:flex}
 @keyframes spin{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
 </style>
 <div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
-<div id="tour" hidden role="dialog" aria-modal="true"><div id="tring"></div><div id="tbub"></div></div>
+<div id="tour" hidden role="dialog" aria-modal="true"><div class="vl" id="vt"></div><div class="vl" id="vb"></div><div class="vl" id="vlf"></div><div class="vl" id="vr"></div><div id="tring"></div><div id="tbub"></div></div>
 <div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="bk"></div><div class="lt"><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i></div><div class="fr"></div><div class="fl"></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
@@ -954,7 +954,7 @@ function tour(i=0,last=TOUR.length-1){const el=$('tour'),ring=$('tring'),bub=$('
  const end=()=>{el.hidden=true;seen.add('tut');saveSeen();go('today');scrollTo(0,0)};
  const show=()=>{const t=TOUR[i];go(t[0],1);requestAnimationFrame(()=>{const tg=document.querySelector(t[1]);if(!tg){if(i<last){i++;show()}else end();return}
   tg.scrollIntoView({block:'center',behavior:'instant'});setTimeout(()=>{const r=tg.getBoundingClientRect(),pd=8,H=innerHeight;
-   Object.assign(ring.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+2*pd+'px',height:Math.min(r.height+2*pd,H*.55)+'px'});
+   Object.assign(ring.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+2*pd+'px',height:Math.min(r.height+2*pd,H*.55)+'px'});const L=Math.max(0,r.left-pd),T=Math.max(0,r.top-pd),R=Math.min(innerWidth,r.right+pd),B=Math.min(H,r.top-pd+Math.min(r.height+2*pd,H*.55));Object.assign($('vt').style,{left:0,top:0,width:'100%',height:T+'px'});Object.assign($('vb').style,{left:0,top:B+'px',width:'100%',height:Math.max(0,H-B)+'px'});Object.assign($('vlf').style,{left:0,top:T+'px',width:L+'px',height:(B-T)+'px'});Object.assign($('vr').style,{left:R+'px',top:T+'px',width:Math.max(0,innerWidth-R)+'px',height:(B-T)+'px'});
    bub.innerHTML=`<p>${t[2]}</p><small>${t[3]}</small><div class="ft"><div class="dt">${last>first?TOUR.slice(first,last+1).map((_,j)=>`<i class="${j+first===i?'on':''}"></i>`).join(''):''}</div><div>${i<last?'<button type="button" class="sk" id="tsk">Skip</button>':''}<button type="button" class="nx" id="tnx">${i<last?'Next':'Got it'}</button></div></div>`;
    const below=r.top+r.height/2<H*.5;bub.style.top=(below?Math.min(r.bottom+pd+14,H-bub.offsetHeight-16):Math.max(16,r.top-pd-14-bub.offsetHeight))+'px';
    $('tnx').onclick=()=>{if(i<last){i++;show()}else end()};const sk=$('tsk');if(sk)sk.onclick=end},260)})};
