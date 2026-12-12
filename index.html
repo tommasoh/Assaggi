@@ -48,16 +48,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--bx);outline-off
 .host button.on{background:var(--bg);color:var(--ink)}.host button.go{background:#c9354f;border-color:#c9354f;color:#fff}
 #reveal{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:30px;padding:24px;overflow:hidden}
 #reveal[hidden]{display:none}
-#tut{position:fixed;inset:0;z-index:65;background:rgba(18,16,19,.55);display:grid;align-items:end;justify-items:center;padding:16px 16px max(16px,env(safe-area-inset-bottom))}
-#tut[hidden]{display:none}
-#tut .card{width:100%;max-width:440px;background:var(--bg);border-radius:28px;padding:26px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:up .5s both}
-#tut .k{font:600 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--bx);margin:0}
-#tut h3{font:italic 500 30px/1.1 "Bodoni Moda",serif;margin:8px 0 12px}
-#tut p.t{font-size:16px;line-height:1.5;margin:0 0 20px;color:var(--ink,#141011)}
-#tut .ft{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#tut .dots{display:flex;gap:6px}#tut .dots i{width:7px;height:7px;border-radius:50%;background:#d9cfc7}#tut .dots i.on{background:var(--bx)}
-#tut button.nx{min-height:46px;padding:0 26px;border-radius:23px;background:var(--bx);color:#fff;font-weight:600}
-#tut button.sk{background:none;color:var(--mute);font-size:14px;padding:8px}
+#tour{position:fixed;inset:0;z-index:65}
+#tour[hidden]{display:none}
+#tring{position:fixed;border-radius:20px;box-shadow:0 0 0 2px #fff,0 0 0 9999px rgba(18,16,19,.66);transition:all .4s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+#tbub{position:fixed;left:16px;right:16px;margin:0 auto;max-width:360px;background:var(--bg);border-radius:22px;padding:18px 20px 14px;box-shadow:0 16px 50px rgba(0,0,0,.3);transition:top .4s cubic-bezier(.3,.7,.2,1)}
+#tbub p{font:italic 500 23px/1.2 "Bodoni Moda",serif;margin:0 0 4px}
+#tbub small{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+#tbub .ft{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#tbub .dt{display:flex;gap:5px}#tbub .dt i{width:6px;height:6px;border-radius:50%;background:#d9cfc7}#tbub .dt i.on{background:var(--bx)}
+#tbub button.nx{min-height:42px;padding:0 22px;border-radius:21px;background:var(--bx);color:#fff;font-weight:600}
+#tbub button.sk{background:none;color:var(--mute);font-size:14px;padding:8px 10px}
 .phrase .why{background:none;color:#f2cfd5;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
 .env{position:relative;width:300px;height:196px;perspective:1100px;margin-top:120px;animation:envIn .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes envIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
@@ -352,7 +352,7 @@ body[data-tab=taste] .fab{display:flex}
 @keyframes spin{from{transform:perspective(800px) rotateY(0)}to{transform:perspective(800px) rotateY(360deg)}}
 </style>
 <div id="dino" hidden role="dialog" aria-modal="true"><div id="dstage"></div><div class="tx"><p class="l1">The dinosaur isn't at the airport.</p><h2>You'll find it here.</h2><button type="button" id="dgo">Open Rome</button></div></div>
-<div id="tut" hidden role="dialog" aria-modal="true"><div class="card" id="tutc"></div></div>
+<div id="tour" hidden role="dialog" aria-modal="true"><div id="tring"></div><div id="tbub"></div></div>
 <div id="reveal" hidden role="dialog" aria-modal="true"><div class="env" id="env"><div class="bk"></div><div class="lt"><p id="rv1"></p><h2 id="rv2"></h2><i>is open.</i></div><div class="fr"></div><div class="fl"></div><div class="sw"><div class="h" id="sw1"></div><div class="h" id="sw2"></div></div></div><button type="button" id="rvgo">Let's go</button></div>
 
 <script>
@@ -373,7 +373,23 @@ const D=[
 ['gricia',12,'p','Gricia','Carbonara without the egg'],
 ['saltimbocca',12,'p','Saltimbocca alla romana','Veal, prosciutto and sage'],
 ['gelato',12,'d','Gelato at Giolitti','Since 1900, near the Pantheon'],
-['visciole',12,'d','Crostata ricotta e visciole','Ricotta and sour cherry tart'],
+['visciole',12,'d','Crostata ricotta e visciole','Ricotta and sour cherry tart · Boccione'],
+['cornetto',12,'b','Cappuccino e cornetto','Standing at the bar, and never a cappuccino after lunch'],
+['trapizzino',12,'s','Trapizzino','A triangle of pizza bianca filled with a Roman stew · Trapizzino'],
+['baccala',12,'s','Filetto di baccalà','Battered salt cod, eaten with your hands · Dar Filettaro'],
+['porchetta',12,'s','Porchetta','Herb-roasted pork in a roll · Er Buchetto'],
+['romana',12,'s','Carciofi alla romana','Braised with mint and garlic, the gentle twin of the giudia'],
+['puntarelle',12,'s','Puntarelle','Crunchy chicory shoots with anchovy dressing · winter only'],
+['cicoria',12,'s','Cicoria ripassata','Bitter greens with garlic and chilli'],
+['pecorino',12,'s','Pecorino romano','Salty sheep cheese, the soul of the four pastas'],
+['stracciatella',12,'p','Stracciatella in brodo','Egg and parmesan stirred into broth · Roman Christmas'],
+['ceci',12,'p','Pasta e ceci','Pasta and chickpeas, thick enough to stand a spoon'],
+['coda',12,'p','Coda alla vaccinara','Oxtail stewed for hours with celery · Checchino dal 1887'],
+['trippa',12,'p','Trippa alla romana','Tripe in tomato, mint and pecorino'],
+['abbacchio',12,'p','Abbacchio a scottadito','Lamb chops, so hot they burn your fingers'],
+['pajata',12,'p','Rigatoni con la pajata','The bravest Roman dish: veal intestine in tomato'],
+['pizzaebraica',12,'d','Pizza ebraica','Burnt-edged fruit and nut cake · Boccione, in the Ghetto'],
+['pangiallo',12,'d','Pangiallo','Rome\'s golden Christmas cake of nuts and honey'],
 // Campania
 ['sfogliatella',15,'b','Sfogliatella riccia','Crisp shell-shaped layers, ricotta inside · Attanasio'],
 ['caffenap',15,'w','Caffè napoletano','Short and strong · Gambrinus or Caffè Mexico'],
@@ -387,6 +403,17 @@ const D=[
 ['baba',15,'d','Babà','Rum-soaked yeast cake · Scaturchio'],
 ['struffoli',15,'d','Struffoli','Christmas honey balls with sprinkles'],
 ['limoncello',15,'w','Limoncello','Ice cold, after dinner'],
+['ragu',15,'p','Ragù napoletano','Sunday tomato sauce cooked for hours with whole cuts of meat'],
+['parmigiana',15,'p','Parmigiana di melanzane','Fried aubergine, tomato and mozzarella, layered'],
+['nerano',15,'p','Spaghetti alla Nerano','Fried courgettes and provolone'],
+['pastapatate',15,'p','Pasta e patate con la provola','Potato, pasta and smoked cheese'],
+['friarielli',15,'s','Friarielli','Bitter winter greens, with sausage'],
+['rinforzo',15,'s','Insalata di rinforzo','Cauliflower and pickles · the Christmas Eve salad'],
+['montanara',15,'s','Montanara','Fried then baked pizza · Starita'],
+['taralli',15,'s','Taralli sugna e pepe','Lard, pepper and almonds, by the sea'],
+['pastiera',15,'d','Pastiera','Ricotta and wheat-berry tart · Capparelli'],
+['delizia',15,'d','Delizia al limone','Sponge soaked in lemon cream'],
+['roccoco',15,'d','Roccocò','Hard almond Christmas rings · dip them in wine'],
 // Emilia-Romagna
 ['mortadella',8,'s','Mortadella','Bologna, sliced thin · Tamburini'],
 ['tigelle',8,'s','Tigelle','Small warm flatbreads for cured meats'],
@@ -400,6 +427,12 @@ const D=[
 ['anolini',8,'p','Anolini in brodo','Parma\'s own, on the way to Malpensa'],
 ['zampone',8,'p','Zampone or cotechino','Modena\'s Christmas sausage, with lentils'],
 ['certosino',8,'d','Certosino','Bologna\'s spiced Christmas cake'],
+['tortelloni',8,'p','Tortelloni burro e salvia','Ricotta-filled, with butter and sage'],
+['passatelli',8,'p','Passatelli in brodo','Breadcrumb, egg and parmesan strands in broth'],
+['crescentine',8,'s','Crescentine','Bologna\'s name for fried dough, with salumi'],
+['squacquerone',8,'s','Piadina with squacquerone','Romagna flatbread, soft cheese, rocket'],
+['zuppainglese',8,'d','Zuppa inglese','Liqueur-soaked sponge, custard and chocolate'],
+['torta',8,'d','Torta di riso','Bologna\'s rice cake with almonds'],
 // Toscana
 ['lampredotto',9,'s','Lampredotto','Tripe sandwich from a cart · Pollini'],
 ['crostini',9,'s','Crostini di fegatini','Chicken-liver toasts'],
@@ -408,6 +441,13 @@ const D=[
 ['pappardelle',9,'p','Pappardelle al cinghiale','Wide pasta, wild boar ragù'],
 ['fiorentina',9,'p','Bistecca alla fiorentina','T-bone, served rare, by the kilo'],
 ['cantucci',9,'d','Cantucci','Almond biscuits for dipping'],
+['finocchiona',9,'s','Finocchiona','Fennel-seed salami'],
+['pecorinotos',9,'s','Pecorino toscano','Young and soft, or aged and sharp, with honey'],
+['trippafi',9,'p','Trippa alla fiorentina','Tripe in tomato with parmesan'],
+['peposo',9,'p','Peposo','Beef stewed in Chianti with lots of black pepper'],
+['pici',9,'p','Pici all\'aglione','Thick hand-rolled pasta, garlicky tomato'],
+['panforte',9,'d','Panforte','Siena\'s dense Christmas cake of spice and almonds'],
+['ricciarelli',9,'d','Ricciarelli','Soft almond biscuits under icing sugar'],
 // Hungary
 ['langos',"hu",'s','Lángos','Fried dough, sour cream, cheese'],
 ['kurtos','hu','d','Kürtőskalács','Chimney cake from the market'],
@@ -417,6 +457,13 @@ const D=[
 ['beigli','hu','d','Beigli','Walnut and poppy-seed Christmas roll'],
 ['palinka','hu','w','Pálinka','Fruit brandy, one small glass'],
 ['forralt','hu','w','Forralt bor','Mulled wine at the Christmas market'],
+['halaszle','hu','p','Halászlé','Red paprika fish soup · Christmas Eve'],
+['toltott','hu','p','Töltött káposzta','Stuffed cabbage, the Christmas dish'],
+['porkolt','hu','p','Pörkölt','Paprika stew, thicker than gulyás'],
+['retes','hu','d','Rétes','Strudel, cherry or poppy-seed'],
+['somloi','hu','d','Somlói galuska','Sponge, chocolate, cream and rum'],
+['flodni','hu','d','Flódni','Apple, walnut, poppy-seed layers · Jewish Quarter'],
+['unicum','hu','w','Unicum','The bitter herbal shot'],
 // rest of Italy
 ['panettone',3,'d','Panettone','Milan\'s Christmas bread, everywhere in December'],
 ['risotto',3,'p','Risotto alla milanese','Saffron risotto'],
@@ -453,7 +500,7 @@ const D=[
 ];
 // wine glasses: [id, region, name, note]
 const W={
- fiano:[15,'Fiano di Avellino','White, hazelnut and honey'],greco:[15,'Greco di Tufo','White, mineral'],
+ fiano:[15,'Fiano di Avellino','White, hazelnut and honey'],taurasi:[15,'Taurasi','Red, Aglianico, the Barolo of the south'],cesanese:[12,'Cesanese del Piglio','Red, Lazio\'s own grape'],frascati:[12,'Frascati Superiore','White from the Castelli Romani'],greco:[15,'Greco di Tufo','White, mineral'],
  lambrusco:[8,'Lambrusco di Sorbara','Pink, sparkling, dry'],pignoletto:[8,'Pignoletto','Light white bubbles'],
  franciacorta:[3,'Franciacorta','Lombardy\'s sparkling, to open the evening'],verdicchio:[11,'Verdicchio dei Castelli di Jesi','White, almond finish'],gewurz:[4,'Gewürztraminer, Alto Adige','White, rose and lychee'],vermentino:[20,'Vermentino di Gallura','White, salt and herbs'],
  ribolla:[6,'Ribolla Gialla','White opener, crisp'],chianti:[9,'Chianti Classico','Red, cherry, Sangiovese'],sagrantino:[10,'Sagrantino di Montefalco','Red, dark and grippy'],barolo:[1,'Barolo','Red, the king of Piemonte'],
@@ -761,7 +808,7 @@ $('today').addEventListener('click',e=>{if(e.target.closest('#openx')){openExplo
  if(o){const cur=((S.plan[day]||{}).on||[]).slice(),id=o.dataset.o,i=cur.indexOf(id);i<0?cur.push(id):cur.splice(i,1);put('plan',day,{on:cur});return}
  if(e.target.closest('#film'))$('fvid').click();
  if(e.target.closest('#peek')){PEEK=!PEEK;renderAll();renderDays();return}
- if(e.target.closest('#why'))tutorial(1,true);
+ if(e.target.closest('#why'))tour(1,2);
  if(e.target.closest('#edph'))editPhrase()});
 
 /* ---------- explore (city catalog) ---------- */
@@ -890,20 +937,28 @@ function onUnlocks(){if(new URLSearchParams(location.search).has('now'))['2026-1
 function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('rv2').textContent=C[r[2]][2];const el=$('reveal');const nn=r[1].split(' ')[1];$('sw1').innerHTML=wax(nn,68);$('sw2').innerHTML=wax(nn,68);const en=$('env');en.replaceWith(en.cloneNode(true));el.hidden=false;
- $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false);if(!OWNER&&!seen.has('tut'))setTimeout(()=>tutorial(0),900)}}
+ $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false);if(!OWNER&&!seen.has('tut'))setTimeout(()=>tour(0),900)}}
 
 
-/* ---------- first-time tutorial ---------- */
-const TUT=[
- ['Before we start','A page, not a task','This is the other half of our notebook, the one we carry with us. Nothing in here needs to be done. Open it when you feel like it, close it when you don\'t.'],
- ['Say it today','Why the Italian phrase?','Every morning there\'s one Italian phrase. It isn\'t homework or a lesson: it\'s something to try once, on a barista, a waiter, or on me. If it comes out wrong, even better.'],
- ['Film it, if you want','Our little film','Tap Film it and keep a few seconds of you saying it. By the end of the trip we\'ll have your Italian, day by day, next to the plates and places in our notebook.']];
-function tutorial(i=0,one=false){const el=$('tut'),c=$('tutc');const n=one?1:TUT.length;
- const draw=()=>{const t=TUT[i];c.style.animation='none';void c.offsetWidth;c.style.animation='';
-  c.innerHTML=`<p class="k">${t[0]}</p><h3>${t[1]}</h3><p class="t">${t[2]}</p><div class="ft"><div class="dots">${one?'':TUT.map((_,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div><div>${!one&&i<n-1?'<button type="button" class="sk" id="tsk">Skip</button>':''}<button type="button" class="nx" id="tnx">${one||i===n-1?'Got it':'Next'}</button></div></div>`;
-  $('tnx').onclick=()=>{if(!one&&i<n-1){i++;draw()}else end()};const sk=$('tsk');if(sk)sk.onclick=end};
- const end=()=>{el.hidden=true;seen.add('tut');saveSeen()};
- el.onclick=e=>{if(e.target===el)end()};el.hidden=false;draw()}
+/* ---------- guided tour ---------- */
+const TOUR=[
+ ['today','#days','One page a day.','A new one opens every morning.'],
+ ['today','.phrase','One Italian phrase.','Say it once, to anyone. Not homework.'],
+ ['today','#film','Film it, if you like.','It goes into our book.'],
+ ['today','#openx','Choose together.','Ideas for the day, nothing fixed.'],
+ ['taste','#slotTaste','Every dish colours Italy.','Region by region.'],
+ ['taste','#snap','Snap a plate.','That\'s how a dish counts.'],
+ ['wine','#ses','Wine evenings.','Four glasses, slowly.'],
+ ['book','#moments','Our book.','The other half of our paper notebook.']];
+function tour(i=0,last=TOUR.length-1){const el=$('tour'),ring=$('tring'),bub=$('tbub'),first=i;
+ const end=()=>{el.hidden=true;seen.add('tut');saveSeen();go('today');scrollTo(0,0)};
+ const show=()=>{const t=TOUR[i];go(t[0],1);requestAnimationFrame(()=>{const tg=document.querySelector(t[1]);if(!tg){if(i<last){i++;show()}else end();return}
+  tg.scrollIntoView({block:'center',behavior:'instant'});setTimeout(()=>{const r=tg.getBoundingClientRect(),pd=8,H=innerHeight;
+   Object.assign(ring.style,{left:r.left-pd+'px',top:r.top-pd+'px',width:r.width+2*pd+'px',height:Math.min(r.height+2*pd,H*.55)+'px'});
+   bub.innerHTML=`<p>${t[2]}</p><small>${t[3]}</small><div class="ft"><div class="dt">${last>first?TOUR.slice(first,last+1).map((_,j)=>`<i class="${j+first===i?'on':''}"></i>`).join(''):''}</div><div>${i<last?'<button type="button" class="sk" id="tsk">Skip</button>':''}<button type="button" class="nx" id="tnx">${i<last?'Next':'Got it'}</button></div></div>`;
+   const below=r.top+r.height/2<H*.5;bub.style.top=(below?Math.min(r.bottom+pd+14,H-bub.offsetHeight-16):Math.max(16,r.top-pd-14-bub.offsetHeight))+'px';
+   $('tnx').onclick=()=>{if(i<last){i++;show()}else end()};const sk=$('tsk');if(sk)sk.onclick=end},260)})};
+ el.hidden=false;show()}
 /* ---------- dinosaur ---------- */
 function buildRex(T){
  const g=new T.Group();
