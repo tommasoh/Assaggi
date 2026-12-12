@@ -1012,7 +1012,7 @@ document.querySelectorAll('i[data-seal]').forEach(i=>{i.outerHTML=wax(i.dataset.
 go(location.hash.slice(1)||'today',1);renderDays();renderAll();
 fetch('geo.json').then(r=>r.json()).then(g=>{G=g;const lz=$('lazio');lz.innerHTML=`<path class="lz" d="${g.regs.find(r=>r.id===12).d}"/>`;try{const b=lz.firstChild.getBBox(),p=Math.max(b.width,b.height)*.08,[rx,ry]=pj(C.rome),sc=b.height*.95/46;lz.insertAdjacentHTML('beforeend',`<g transform="translate(${rx},${ry}) scale(${sc}) translate(-24,-46)">${PIN}</g>`);lz.setAttribute('viewBox',[b.x-p,b.y-p-b.height*.45,b.width+2*p,b.height*1.45+2*p].join(' '))}catch(e){}drawMap();setMode();intro()}).catch(()=>{$('intro').remove();toast('The map could not load')});
 let lw=innerWidth,rt_;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt_);rt_=setTimeout(()=>{if(G&&!$('intro'))place()},250)});
-const LAND=Date.UTC(2026,11,12,11,40);const NOW=()=>{const q=new URLSearchParams(location.search).get('now');return q?Date.parse(q):Date.now()};
+const LAND=Date.UTC(2026,11,12,4,0);const NOW=()=>{const q=new URLSearchParams(location.search).get('now');return q?Date.parse(q):Date.now()};
 async function sync(){let list=[];try{const r=await fetch('unlock.json?'+Date.now(),{cache:'no-store'});if(r.ok)list=await r.json()}catch(e){}
  if(NOW()>=LAND&&!list.includes('2026-12-12'))list.push('2026-12-12');
  const u={};for(const d of list){const row=DAYS.find(x=>x[0]===d);if(!row)continue;try{const r=await fetch('d/'+d+'.json?'+Date.now(),{cache:'no-store'});if(!r.ok)continue;const full=await r.json();for(let i=3;i<=8;i++)row[i]=full[i];u[d]={at:1}}catch(e){}}
