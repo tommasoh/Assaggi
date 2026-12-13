@@ -822,7 +822,7 @@ function renderToday(){const d=dayRow(),dt=new Date(d[0]+'T12:00'),P=d[8],ph=Obj
  const filt=cats.length>1?`<div class="filt" id="filt"><button class="fc" type="button" data-c="all" aria-pressed="${CF==='all'}">Everything</button>${cats.map(c=>`<button class="fc" type="button" data-c="${c}" aria-pressed="${CF===c}">${svg(c,'',2)}${CATS[c]}</button>`).join('')}</div>`:'';
  const vis=mom.map(m=>[m[0],m[1],m[2].map((o,i)=>[o,i]).filter(([o])=>CF==='all'||o[1]===CF)]).filter(m=>m[2].length);
  $('today').innerHTML=wxh+`<div class="phrase ${fr?'fresh':''}"><p class="lbl">Say it today</p><p class="it">${esc(ph.it)}</p><div class="say">${esc(ph.say)}</div><div class="say">${esc(ph.en)}</div>
- <div class="row"><button class="pill" type="button" id="film">${svg("film","",2.6)}Film it</button><button class="why" type="button" id="why">Why?</button>${OWNER?'<button class="ghost" type="button" id="edph">Change</button>':''}</div></div>
+ <div class="row"><button class="pill" type="button" id="film">${svg("film","",2.6)}Film it</button>${OWNER?'<button class="ghost" type="button" id="edph">Change</button>':''}</div></div>
  ${d[4].length?`<div class="tickets">${d[4].map(f=>`<div class="ticket">${svg(f[2],"",1.8)}<span>${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:''}</span></div>`).join('')}</div>`:''}
  ${CATALOG[d[2]]?catMoments(d):filt+vis.map(s=>`<div class="moment"><h3>${s[1]}</h3><div class="rail">${s[2].map(([o,i])=>card(o,s[0]+i,on.includes(s[0]+i))).join('')}</div></div>`).join('')}`;
  if(fr){document.querySelectorAll('#today .pc').forEach((c,i)=>{c.classList.add('fresh');c.style.animationDelay=(0.15+i*0.08)+'s'});FRESH=''}}
@@ -960,7 +960,7 @@ function onUnlocks(){if(new URLSearchParams(location.search).has('now'))[new Dat
 function showReveal(d,r){
  $('rv1').textContent=new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('rv2').textContent=C[r[2]][2];{const i=DAYS.findIndex(x=>x[0]===d),n=DAYS.slice(0,i+1).filter(x=>x[2]===r[2]).length,ord=['','','second','third','fourth'][n]||'next';$('rv3').textContent=n>1?`your ${ord} day.`:'is open.';const PM={rome:['ROMA · CENTRO · 00186 · ROMA ·','the-colosseum-at-night'],naples:['NAPOLI · CENTRO · 80134 ·','n-castel-nuovo'],budapest:['BUDAPEST · MAGYAR POSTA ·','buda-castle'],bologna:['BOLOGNA · CENTRO · 40125 ·','b-towers'],modena:['MODENA · CENTRO · 41121 ·','m-ghirlandina'],florence:['FIRENZE · CENTRO · 50122 ·','ponte-vecchio-lights'],parma:['PARMA · CENTRO · 43121 ·','correggio-parma-duomo']}[r[2]]||[];if(PM[0]){$('pmt').textContent=PM[0];$('stimg').setAttribute('href','img/'+PM[1]+'.webp')}$('pmd').textContent=r[1].split(' ')[1]+' DIC'};const el=$('reveal');const nn=r[1].split(' ')[1];$('sw1').innerHTML=wax(nn,68);$('sw2').innerHTML=wax(nn,68);const en=$('env');en.replaceWith(en.cloneNode(true));el.hidden=false;
- $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false);if(!OWNER&&!seen.has('tut'))setTimeout(()=>tour(0),2600)}}
+ $('rvgo').onclick=()=>{el.hidden=true;day=d;FRESH=d;selReg=cityOf()[3];go('today');renderDays();renderAll();if(G)flyToDay(false)}}
 
 
 /* ---------- guided tour ---------- */
